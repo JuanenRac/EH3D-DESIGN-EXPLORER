@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Repeated values of a sweep are refused
+
 - **The test count in the README is the current one:** the README in the eight languages says 85 tests of the Rust code, as the status page does; the translations have no native review.
 - **A list of a sweep with a repeated value is refused:** a list such as `[1, 1, 2]` made alternatives with the same parameters under different names. The sweep now stops with the stable code `PHOENIX-DEXP-101` (and exit code 2 on the command line), naming the parameter and the value; 0 and -0 count as the same value. The byte order mark is still accepted.
 - **4 more tests** of the Rust code, for the above: the code and the message, a repeat wherever it is, the same value in two different parameters, and the command line.
