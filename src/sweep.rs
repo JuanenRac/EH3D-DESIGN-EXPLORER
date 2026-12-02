@@ -91,6 +91,16 @@ impl Values {
         if values.iter().any(|v| !v.is_finite()) {
             return Err(bad("a value is not finite"));
         }
+        // a value listed twice would make alternatives that differ only in their names; 0 and -0 are the same value
+        let mut seen = std::collections::HashSet::with_capacity(values.len());
+        for v in &values {
+            if !seen.insert((v + 0.0).to_bits()) {
+                return Err(DexpError::RepeatedValue {
+                    parameter: name.to_string(),
+                    value: *v,
+                });
+            }
+        }
         Ok(values)
     }
 }
@@ -388,6 +398,55 @@ mod tests {
             expand(&one(tiny), &cfg),
             Err(DexpError::TooLarge { .. })
         ));
+    }
+
+    #[test]
+    fn a_list_with_a_repeated_value_is_refused_with_a_stable_code() {
+        let cfg = Config::default();
+        let s = spec(r#"{"prefix":"x","parameters":{"a_mm":[1,1,2]}}"#);
+        let error = expand(&s, &cfg).unwrap_err();
+        assert!(matches!(
+            error,
+            DexpError::RepeatedValue { ref parameter, value } if parameter == "a_mm" && value == 1.0
+        ));
+        assert_eq!(error.code(), Some("PHOENIX-DEXP-101"));
+        let text = error.to_string();
+        assert!(text.starts_with("PHOENIX-DEXP-101: "), "{text}");
+        assert!(
+            text.contains("`a_mm`") && text.contains("more than once"),
+            "{text}"
+        );
+    }
+
+    #[test]
+    fn a_repeated_value_is_found_wherever_it_is_and_zero_equals_minus_zero() {
+        let cfg = Config::default();
+        for text in [
+            r#"{"prefix":"x","parameters":{"a_mm":[1,2,1]}}"#,
+            r#"{"prefix":"x","parameters":{"a_mm":[0.5,0.5]}}"#,
+            r#"{"prefix":"x","parameters":{"a_mm":[0,-0.0]}}"#,
+            r#"{"prefix":"x","parameters":{"b":[1,2],"a_mm":[3,4,3]}}"#,
+        ] {
+            assert!(
+                matches!(
+                    expand(&spec(text), &cfg),
+                    Err(DexpError::RepeatedValue { .. })
+                ),
+                "{text}"
+            );
+        }
+        // other errors do not carry the code
+        assert_eq!(DexpError::BadInput("x".into()).code(), None);
+    }
+
+    #[test]
+    fn a_list_of_different_values_is_still_expanded_and_the_range_is_unchanged() {
+        let cfg = Config::default();
+        let s = spec(r#"{"prefix":"x","parameters":{"a_mm":[1,2,3],"b":[-1,0,1]}}"#);
+        assert_eq!(expand(&s, &cfg).unwrap().len(), 9);
+        // the same value in two different parameters is not a repeat
+        let t = spec(r#"{"prefix":"x","parameters":{"a_mm":[1,2],"b_mm":[1,2]}}"#);
+        assert_eq!(expand(&t, &cfg).unwrap().len(), 4);
     }
 
     #[test]

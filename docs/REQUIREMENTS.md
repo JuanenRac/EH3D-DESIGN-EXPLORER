@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because nothing of this program has been run with the alternatives of a real design or with the real tools that compute their figures.
 
-The register has 31 requirements: 25 implemented, 4 prototype, 2 planned and 0 validated. By progress: 25 done, 4 partial, 1 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 32 requirements: 26 implemented, 4 prototype, 2 planned and 0 validated. By progress: 26 done, 4 partial, 1 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -60,3 +60,9 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 | DEXP-029 | Recovery runs the failed alternatives again and the study is clean. | implemented | done | simulator | `src/simulation::recovery_runs_the_failed_alternatives_again_and_the_study_is_clean` | - |
 | DEXP-030 | The difference between two alternatives lists what the sweep changed. | implemented | done | simulator | `src/simulation::the_difference_between_two_alternatives_lists_what_the_sweep_changed` | - |
 | DEXP-031 | Use the figures of the real tools of the suite. | planned | blocked | none | `planned:real_tools::a_study_with_figures_from_the_real_tools_gives_the_expected_front` | Waits for the tools that compute cost, size, losses and temperature; until then only data made by the tests has been used. |
+
+## Repeated values in a sweep
+
+| ID | Requirement | State | Progress | Evidence | Test | Limits |
+|---|---|---|---|---|---|---|
+| DEXP-032 | A list of a sweep with a repeated value is refused with the stable code `PHOENIX-DEXP-101`. | implemented | done | host-test | `src/sweep::a_list_with_a_repeated_value_is_refused_with_a_stable_code` | The values are compared as numbers, so 0 and -0 are the same value. |

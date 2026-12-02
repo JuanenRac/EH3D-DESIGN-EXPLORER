@@ -399,4 +399,19 @@ mod tests {
         assert!(out.contains("\"a_mm\": 0.3"), "{out}");
         assert!(!out.contains("0.30000000000000004"), "{out}");
     }
+
+    #[test]
+    fn a_sweep_with_a_repeated_value_exits_2_with_the_stable_code_and_prints_nothing() {
+        let dir = tempfile::tempdir().unwrap();
+        let spec = file(
+            &dir,
+            "p.json",
+            r#"{"prefix":"x","parameters":{"a_mm":[1,1,2]}}"#,
+        );
+        let (code, out, err) = run_args(&["sweep", &spec]);
+        assert_eq!(code, 2, "{err}");
+        assert!(out.is_empty(), "{out}");
+        assert!(err.starts_with("error: PHOENIX-DEXP-101: "), "{err}");
+        assert_eq!(err.lines().count(), 1, "{err}");
+    }
 }

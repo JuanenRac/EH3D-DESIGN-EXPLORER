@@ -3,6 +3,19 @@
 
 use std::path::PathBuf;
 
+impl DexpError {
+    /// The stable code of a sweep list with a repeated value.
+    pub const REPEATED_VALUE_CODE: &'static str = "PHOENIX-DEXP-101";
+
+    /// The stable code of the error, when it has one.
+    pub fn code(&self) -> Option<&'static str> {
+        match self {
+            DexpError::RepeatedValue { .. } => Some(Self::REPEATED_VALUE_CODE),
+            _ => None,
+        }
+    }
+}
+
 /// Everything that can go wrong while reading input or exploring.
 #[derive(Debug, thiserror::Error)]
 pub enum DexpError {
@@ -34,6 +47,17 @@ pub enum DexpError {
     /// The input is well formed but cannot be used.
     #[error("{0}")]
     BadInput(String),
+    /// A list of a sweep names the same value more than once, which would make alternatives that differ only in their names.
+    #[error(
+        "{}: parameter `{parameter}`: the value {value} is listed more than once",
+        DexpError::REPEATED_VALUE_CODE
+    )]
+    RepeatedValue {
+        /// The parameter whose values repeat.
+        parameter: String,
+        /// The value that is listed more than once.
+        value: f64,
+    },
     /// A bound of the configuration was exceeded.
     #[error("limit exceeded: {what}")]
     TooLarge {
