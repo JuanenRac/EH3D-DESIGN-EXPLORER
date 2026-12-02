@@ -48,6 +48,8 @@ pub struct Generated {
 impl SweepSpec {
     /// Read a specification from JSON: an object, with no field the format does not know and no parameter written twice.
     pub fn from_json(text: &str) -> Result<SweepSpec, DexpError> {
+        // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         if !text.trim_start().starts_with('{') {
             return Err(DexpError::BadJson("a JSON object was expected".into()));
         }
@@ -77,8 +79,9 @@ impl Values {
                         what: "alternatives of the sweep",
                     });
                 }
+                // `start + i * step` can land a hair above `stop` (0.1 * 3 is 0.30000000000000004): the range goes up to `stop`, not past it
                 (0..count as usize)
-                    .map(|i| start + i as f64 * step)
+                    .map(|i| (start + i as f64 * step).min(*stop))
                     .collect()
             }
         };
@@ -286,5 +289,120 @@ mod tests {
                 grid.iter().map(|g| format!("{:?}", g.parameters)).collect();
             assert_eq!(distinct.len(), grid.len(), "round {round}");
         }
+    }
+
+    #[test]
+    fn a_range_never_goes_above_its_stop_or_below_its_start() {
+        let cfg = Config::default();
+        // 0.1 * 3 is 0.30000000000000004, which is above the stop of 0.3
+        let s = spec(r#"{"prefix":"x","parameters":{"a_mm":{"start":0.0,"stop":0.3,"step":0.1}}}"#);
+        let g = expand(&s, &cfg).unwrap();
+        assert_eq!(g.len(), 4);
+        assert_eq!(g[3].parameters["a_mm"], 0.3);
+        let mut state = 11u64;
+        let mut next = || {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            (state >> 33) as f64 / (1u64 << 31) as f64
+        };
+        for round in 0..300 {
+            let start = next() * 10.0 - 5.0;
+            let step = 0.001 + next() * 0.3;
+            let stop = start + step * (1 + (next() * 20.0) as usize) as f64;
+            let spec = SweepSpec {
+                prefix: "r".into(),
+                parameters: BTreeMap::from([(
+                    "a_mm".to_string(),
+                    Values::Range { start, stop, step },
+                )]),
+            };
+            let grid = expand(&spec, &cfg).unwrap();
+            let values: Vec<f64> = grid.iter().map(|g| g.parameters["a_mm"]).collect();
+            assert!(
+                values.iter().all(|v| *v >= start && *v <= stop),
+                "round {round}"
+            );
+            assert_eq!(values[0], start, "round {round}");
+            assert!(values.windows(2).all(|w| w[0] <= w[1]), "round {round}");
+            assert!(
+                *values.last().unwrap() > stop - step * 1.0001,
+                "round {round}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_specification_saved_with_a_byte_order_mark_is_read() {
+        let text = "\u{feff}{\"prefix\":\"x\",\"parameters\":{\"a_mm\":[1]}}";
+        assert!(SweepSpec::from_json(text).is_ok());
+        assert!(SweepSpec::from_json(&format!("\u{feff}{text}")).is_err());
+        assert!(SweepSpec::from_json("\u{feff}").is_err());
+    }
+
+    #[test]
+    fn values_that_are_not_finite_are_refused_in_a_list_and_in_a_range() {
+        let cfg = Config::default();
+        let one = |values| SweepSpec {
+            prefix: "x".into(),
+            parameters: BTreeMap::from([("a_mm".to_string(), values)]),
+        };
+        for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            assert!(expand(&one(Values::List(vec![1.0, bad])), &cfg).is_err());
+            for range in [
+                Values::Range {
+                    start: bad,
+                    stop: 1.0,
+                    step: 1.0,
+                },
+                Values::Range {
+                    start: 0.0,
+                    stop: bad,
+                    step: 1.0,
+                },
+                Values::Range {
+                    start: 0.0,
+                    stop: 1.0,
+                    step: bad,
+                },
+            ] {
+                assert!(expand(&one(range.clone()), &cfg).is_err(), "{range:?}");
+            }
+        }
+        // the whole span of the numbers is too many alternatives and not an overflow or a crash
+        let span = Values::Range {
+            start: -1e308,
+            stop: 1e308,
+            step: 1e-300,
+        };
+        assert!(matches!(
+            expand(&one(span), &cfg),
+            Err(DexpError::TooLarge { .. })
+        ));
+        let tiny = Values::Range {
+            start: 0.0,
+            stop: 1.0,
+            step: 1e-320,
+        };
+        assert!(matches!(
+            expand(&one(tiny), &cfg),
+            Err(DexpError::TooLarge { .. })
+        ));
+    }
+
+    #[test]
+    fn the_names_get_wider_with_the_size_of_the_grid_and_stay_in_order() {
+        let cfg = Config {
+            max_candidates: 20_000,
+            ..Config::default()
+        };
+        let s = spec(r#"{"prefix":"n","parameters":{"a":{"start":1,"stop":12345,"step":1}}}"#);
+        let g = expand(&s, &cfg).unwrap();
+        assert_eq!(g.len(), 12_345);
+        assert_eq!(g[0].name, "n00001");
+        assert_eq!(g[12_344].name, "n12345");
+        assert!(g.windows(2).all(|w| w[0].name < w[1].name));
+        let small = spec(r#"{"prefix":"n","parameters":{"a":[1,2,3]}}"#);
+        assert_eq!(expand(&small, &cfg).unwrap()[2].name, "n0003");
     }
 }

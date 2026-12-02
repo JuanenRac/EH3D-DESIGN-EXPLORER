@@ -31,7 +31,13 @@ impl Config {
     /// Parse a settings file (`key = value` lines, `#` comments).
     pub fn parse(text: &str) -> Result<Config, DexpError> {
         let mut config = Config::default();
-        for (index, raw) in text.lines().enumerate() {
+        // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+        for (index, raw) in text
+            .strip_prefix('\u{feff}')
+            .unwrap_or(text)
+            .lines()
+            .enumerate()
+        {
             let line = index + 1;
             let raw = raw.trim();
             if raw.is_empty() || raw.starts_with('#') {
@@ -141,6 +147,42 @@ mod tests {
                 ),
                 "{bad:?}"
             );
+        }
+    }
+
+    #[test]
+    fn a_byte_order_mark_and_windows_line_ends_of_a_settings_file_are_read() {
+        let c = Config::parse("\u{feff}max_criteria = 3\r\nequal_within = 0.01\r\n").unwrap();
+        assert_eq!(c.max_criteria, 3);
+        assert_eq!(c.equal_within, 0.01);
+        assert_eq!(Config::parse("\u{feff}").unwrap(), Config::default());
+        assert!(Config::parse("max_criteria = 3\n\u{feff}max_candidates = 4\n").is_err());
+    }
+
+    #[test]
+    fn the_tolerance_of_equal_figures_is_accepted_from_zero_to_a_half_and_not_beyond() {
+        for good in ["0", "0.0", "0.5", "1e-3", "+0.25"] {
+            assert!(
+                Config::parse(&format!("equal_within = {good}\n")).is_ok(),
+                "{good}"
+            );
+        }
+        for bad in ["-0.1", "0.51", "1", "nan", "inf", "-inf", "abc", ""] {
+            assert!(
+                matches!(
+                    Config::parse(&format!("equal_within = {bad}\n")),
+                    Err(DexpError::ConfigBadValue { line: 1, .. })
+                ),
+                "{bad:?}"
+            );
+        }
+        for bad in [
+            "max_candidates = 0\n",
+            "max_criteria = -1\n",
+            "max_candidates = 1.5\n",
+            "= 1\n",
+        ] {
+            assert!(Config::parse(bad).is_err(), "{bad:?}");
         }
     }
 }
