@@ -347,4 +347,56 @@ mod tests {
         assert_eq!(err.lines().count(), 1, "{err}");
         assert!(err.contains("forged"), "{err}");
     }
+
+    #[test]
+    fn a_study_a_specification_and_a_settings_file_saved_with_a_byte_order_mark_are_read() {
+        let dir = tempfile::tempdir().unwrap();
+        let s = file(&dir, "s.json", &format!("\u{feff}{STUDY}"));
+        let spec = file(
+            &dir,
+            "p.json",
+            "\u{feff}{\"prefix\":\"x\",\"parameters\":{\"a_mm\":[1,2]}}",
+        );
+        let cfg = file(&dir, "c.cfg", "\u{feff}equal_within = 0.01\n");
+        assert_eq!(run_args(&["check", &s]).0, 0);
+        assert_eq!(run_args(&["--config", &cfg, "front", &s]).0, 0);
+        assert_eq!(run_args(&["sweep", &spec]).0, 0);
+        assert_eq!(run_args(&["compare", &s, "cheap", "cool"]).0, 0);
+    }
+
+    #[test]
+    fn a_directory_and_a_file_that_is_not_text_exit_2_with_one_line() {
+        let dir = tempfile::tempdir().unwrap();
+        let binary = dir.path().join("binary.json");
+        fs::write(&binary, [0xff_u8, 0xfe, 0x00, 0x7b]).unwrap();
+        let folder = dir.path().to_str().unwrap();
+        let binary = binary.to_str().unwrap();
+        for list in [
+            vec!["check", folder],
+            vec!["front", binary],
+            vec!["compare", binary, "a", "b"],
+            vec!["sweep", folder],
+            vec!["--config", binary, "check", binary],
+        ] {
+            let (code, out, err) = run_args(&list);
+            assert_eq!(code, 2, "{list:?} {out}");
+            assert!(err.starts_with("error: "), "{err}");
+            assert_eq!(err.lines().count(), 1, "{err}");
+        }
+    }
+
+    #[test]
+    fn a_sweep_prints_every_alternative_once_and_a_range_ends_on_its_stop() {
+        let dir = tempfile::tempdir().unwrap();
+        let spec = file(
+            &dir,
+            "p.json",
+            r#"{"prefix":"x","parameters":{"a_mm":{"start":0,"stop":0.3,"step":0.1}}}"#,
+        );
+        let (code, out, _) = run_args(&["sweep", &spec]);
+        assert_eq!(code, 0);
+        assert_eq!(out.matches("\"name\"").count(), 4, "{out}");
+        assert!(out.contains("\"a_mm\": 0.3"), "{out}");
+        assert!(!out.contains("0.30000000000000004"), "{out}");
+    }
 }

@@ -128,6 +128,8 @@ pub struct Change {
 impl Study {
     /// Read a study from JSON (unknown fields are refused) and apply the size limits.
     pub fn from_json(text: &str, config: &Config) -> Result<Study, DexpError> {
+        // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         // a JSON array would be read as a list of the fields in order, so only an object is a study
         if !text.trim_start().starts_with('{') {
             return Err(DexpError::BadJson("a JSON object was expected".into()));
@@ -316,6 +318,8 @@ impl Study {
                 continue;
             }
             let better = match (x, y) {
+                // a figure that is not a finite number is better than nothing and worse than nothing: no side is named
+                (Some(x), Some(y)) if !x.is_finite() || !y.is_finite() => "",
                 (Some(x), Some(y)) => match (goal, x < y) {
                     (Goal::Min, true) | (Goal::Max, false) => "first",
                     _ => "second",
@@ -836,5 +840,54 @@ mod tests {
             );
             assert!(!s.beats(&a, &a, &config), "round {round}");
         }
+    }
+
+    #[test]
+    fn a_study_saved_with_a_byte_order_mark_is_read() {
+        let config = Config::default();
+        let text = "\u{feff}{\"criteria\":{\"cost_eur\":\"min\"},\"candidates\":[]}";
+        assert!(Study::from_json(text, &config).is_ok());
+        assert!(Study::from_json(&format!("\u{feff}{text}"), &config).is_err());
+        assert!(Study::from_json("\u{feff}", &config).is_err());
+        assert!(Study::from_json("{\u{feff}}", &config).is_err());
+    }
+
+    #[test]
+    fn a_figure_that_is_not_finite_is_never_called_better_in_a_difference() {
+        for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            let s = study(vec![cand("a", 1.0, 50.0), cand("b", 2.0, bad)]);
+            let changes = s.difference("a", "b").unwrap();
+            let temp = changes.iter().find(|c| c.name == "temp_c").unwrap();
+            assert_eq!(temp.better, "", "{bad}");
+            let cost = changes.iter().find(|c| c.name == "cost_eur").unwrap();
+            assert_eq!(cost.better, "first");
+        }
+    }
+
+    #[test]
+    fn an_alternative_whose_figures_are_not_finite_is_incomplete_and_beats_nobody() {
+        let s = study(vec![
+            cand("good", 2.0, 50.0),
+            cand("diverged", 1.0, f64::NAN),
+            cand("infinite", f64::NEG_INFINITY, 40.0),
+        ]);
+        let placed = s.placements(&Config::default());
+        let by = |n: &str| placed.iter().find(|p| p.name == n).unwrap().clone();
+        assert!(by("diverged").incomplete && by("infinite").incomplete);
+        assert!(by("good").non_dominated && by("good").dominated_by.is_empty());
+        assert_eq!(s.check().len(), 3);
+    }
+
+    #[test]
+    fn a_study_of_one_alternative_is_alone_on_the_front_and_two_equal_ones_do_not_beat_each_other()
+    {
+        let config = Config::default();
+        let one = study(vec![cand("only", 1.0, 1.0)]).placements(&config);
+        assert_eq!(one.len(), 1);
+        assert!(one[0].non_dominated);
+        let twins = study(vec![cand("a", 1.0, 1.0), cand("b", 1.0, 1.0)]).placements(&config);
+        assert!(twins.iter().all(|p| p.non_dominated && !p.incomplete));
+        let none = study(vec![]).placements(&config);
+        assert!(none.is_empty());
     }
 }

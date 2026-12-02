@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A range of a sweep never goes above its stop:** `start + i * step` can land a hair above `stop` (a range from 0 to 0.3 in steps of 0.1 ended on 0.30000000000000004), so the last alternative could break a limit that the stop was meant to respect. The last value is now the stop itself.
+- **`compare` names no better side for a figure that is not a finite number:** with a figure of not-a-number the comparison said that the second alternative was better.
+- **A study, a specification of a sweep or a settings file saved with a byte order mark is read:** editors of Windows put the mark at the start of a UTF-8 file and it was refused.
+- **13 more tests** of the Rust code: the range of a sweep from many seeded starts and steps, values that are not finite in a list and in a range, the span of all the numbers, the names of a large grid, figures that are not finite in the front and in the difference, a study of one alternative, the byte order mark in every file, the numbers of the settings and a directory or a file that is not text as input.
+
 ## [0.0.6] - Compare and front agree on equal figures and output stays on one line
 
 - **`compare` agrees with `front` about equality:** with `equal_within` above 0, `compare` named a better side for figures that `front` treats as equal. It now says `equal`.
