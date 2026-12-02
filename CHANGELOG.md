@@ -4,7 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **The test count in the README is the current one:** the README in the eight languages says 81 tests of the Rust code, as the status page does; the translations have no native review.
+- **The test count in the README is the current one:** the README in the eight languages says 85 tests of the Rust code, as the status page does; the translations have no native review.
+- **A list of a sweep with a repeated value is refused:** a list such as `[1, 1, 2]` made alternatives with the same parameters under different names. The sweep now stops with the stable code `PHOENIX-DEXP-101` (and exit code 2 on the command line), naming the parameter and the value; 0 and -0 count as the same value. The byte order mark is still accepted.
+- **4 more tests** of the Rust code, for the above: the code and the message, a repeat wherever it is, the same value in two different parameters, and the command line.
 - **A range of a sweep never goes above its stop:** `start + i * step` can land a hair above `stop` (a range from 0 to 0.3 in steps of 0.1 ended on 0.30000000000000004), so the last alternative could break a limit that the stop was meant to respect. The last value is now the stop itself.
 - **`compare` names no better side for a figure that is not a finite number:** with a figure of not-a-number the comparison said that the second alternative was better.
 - **A study, a specification of a sweep or a settings file saved with a byte order mark is read:** editors of Windows put the mark at the start of a UTF-8 file and it was refused.
