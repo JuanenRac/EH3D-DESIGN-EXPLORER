@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-DESIGN-EXPLORER - src/cli.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The command line. It is a thin layer: parsing the arguments and printing; the work lives in the other modules.
 //!

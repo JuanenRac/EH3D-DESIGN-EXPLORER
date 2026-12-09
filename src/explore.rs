@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-DESIGN-EXPLORER - src/explore.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The alternatives, the checks, the non-dominated set and the difference between two alternatives.
 

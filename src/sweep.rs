@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-DESIGN-EXPLORER - src/sweep.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The parametric sweep: a plain grid. Parameters are taken in the order of their names and their values in the order given, the last parameter
 //! changing fastest, so the same specification always gives the same alternatives in the same order. There is no randomness.
