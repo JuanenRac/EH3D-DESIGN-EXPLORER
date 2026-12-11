@@ -46,14 +46,14 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the pictures and the 68 tests of the base run in CI and pass. |
-| Tests | 🟡 | 89 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the tools that compute the figures with injected faults and recovery. |
+| Tests | 🟡 | 101 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the tools that compute the figures with injected faults and recovery. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
-| Planned function | 🟠 | Written: the alternatives with parameters and sourced figures, the non-dominated set with who beats each of the others, the difference between two alternatives and the deterministic grid. Not written: the comparison of branches of the design history and any smarter search. |
-| Requirements | 🟠 | 4 of the 5 requirements are at prototype; the comparison of branches of the history is only planned. None is validated. |
+| Planned function | 🟠 | Written: the alternatives with parameters and sourced figures, the non-dominated set with who beats each of the others, the difference between two alternatives and the deterministic grid. Not written: the merging of branches and any smarter search. |
+| Requirements | 🟠 | The 5 requirements are at prototype; the comparison of branches of the history is written and has only run on data made by the tests. None is validated. |
 
 ## 🎯 Overview
 
-* **What exists:** a library and a command line, without a window, that check a set of alternatives (`check`), show where each one stands (`front`), list the differences between two (`compare`) and generate a parametric sweep (`sweep`). **Planned:** the comparison of branches of the design history and a kind of server task.
+* **What exists:** a library and a command line, without a window, that check a set of alternatives (`check`), show where each one stands (`front`), list the differences between two (`compare`) and generate a parametric sweep (`sweep`). It also compares two branches of the history of a design by what each did to each object (`branches`): an object only one branch touched, one both treated the same way, or one both changed in different ways (a conflict); nothing is merged. **Planned:** reading the branches from the design tool and a kind of server task.
 
 ## 🧩 Role in EH3D
 

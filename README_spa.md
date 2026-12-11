@@ -46,14 +46,14 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 68 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 89 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las herramientas que calculan las cifras, con fallos inyectados y recuperación. |
+| Pruebas | 🟡 | Las 101 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las herramientas que calculan las cifras, con fallos inyectados y recuperación. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
-| Función planificada | 🟠 | Escrito: las alternativas con parámetros y cifras con fuente, el conjunto no dominado con quién supera a cada una de las demás, la diferencia entre dos alternativas y la rejilla determinista. Sin escribir: la comparación de ramas del historial de diseño y cualquier búsqueda más lista. |
-| Requisitos | 🟠 | 4 de los 5 requisitos están en prototipo; la comparación de ramas del historial solo está planificada. Ninguno está validado. |
+| Función planificada | 🟠 | Escrito: las alternativas con parámetros y cifras con fuente, el conjunto no dominado con quién supera a cada una de las demás, la diferencia entre dos alternativas y la rejilla determinista. Sin escribir: la fusión de ramas y cualquier búsqueda más lista. |
+| Requisitos | 🟠 | Los 5 requisitos están en prototipo; la comparación de ramas del historial está escrita y solo se ha ejecutado con datos hechos por las pruebas. Ninguno está validado. |
 
 ## 🎯 Resumen
 
-* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que comprueban un conjunto de alternativas (`check`), muestran dónde está cada una (`front`), listan las diferencias entre dos (`compare`) y generan un barrido paramétrico (`sweep`). **Planificado:** la comparación de ramas del historial de diseño y un tipo de tarea del servidor.
+* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que comprueban un conjunto de alternativas (`check`), muestran dónde está cada una (`front`), listan las diferencias entre dos (`compare`) y generan un barrido paramétrico (`sweep`). También compara dos ramas del historial de un diseño por lo que cada una hizo a cada objeto (`branches`): un objeto que solo tocó una rama, uno que ambas trataron igual, o uno que ambas cambiaron de forma distinta (un conflicto); no se fusiona nada. **Planificado:** leer las ramas desde la herramienta de diseño y un tipo de tarea del servidor.
 
 ## 🧩 Papel en EH3D
 

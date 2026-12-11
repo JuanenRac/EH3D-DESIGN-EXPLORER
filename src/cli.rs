@@ -8,6 +8,7 @@
 //!
 //! Exit codes: 0 done and nothing found, 1 the study has findings (`check`, and also `front` and `compare`, which run the check first), 2 the input or the arguments are unusable.
 
+use crate::branches::Branches;
 use crate::config::Config;
 use crate::error::DexpError;
 use crate::explore::Study;
@@ -22,6 +23,9 @@ eh3d-design-explorer [--config FILE] <command>
   check <study.json>                      list what makes a comparison less reliable: repeated names, missing figures, figures without a source
   front <study.json>                      the place of every alternative: non-dominated, or dominated and by whom (no single best is named)
   compare <study.json> <first> <second>   the parameters and figures that differ between two alternatives, and which side is better on each
+  branches <branches.json> <first> <second>
+                                          compare two branches of the history of a design by what each did to each object: only one touched it,
+                                          both agree, or both changed it in different ways (a conflict, exit 1); nothing is merged
   sweep <spec.json>                       the grid of alternatives of a parametric sweep, in a fixed order
 
 `front` and `compare` run the check first: the findings go to the error output and the exit code is 1, but the answer is still printed.
@@ -223,6 +227,20 @@ fn dispatch(
             }
             Ok(report_findings(&study, err))
         }
+        ["branches", path, first, second] => {
+            let set = Branches::from_json(&text(path)?, &config).map_err(Some)?;
+            let comparison = set.compare(first, second).map_err(Some)?;
+            let _ = writeln!(out, "{}", pretty(&comparison));
+            if comparison.conflicts > 0 {
+                let _ = writeln!(
+                    err,
+                    "# {} objects in conflict: both branches changed them in different ways",
+                    comparison.conflicts
+                );
+                return Ok(1);
+            }
+            Ok(0)
+        }
         ["sweep", path] => {
             let spec = SweepSpec::from_json(&text(path)?).map_err(Some)?;
             let grid = expand(&spec, &config).map_err(Some)?;
@@ -314,6 +332,50 @@ mod tests {
         assert_eq!(run_args(&["compare", &s, "cheap", "nobody"]).0, 2);
         assert_eq!(run_args(&["front", "missing.json"]).0, 2);
         assert_eq!(run_args(&[]).0, 2);
+    }
+
+    fn branches_file(dir: &tempfile::TempDir, second_after: &str) -> String {
+        let h = |n: u64| format!("{n:064x}");
+        let text = format!(
+            r#"{{"branches":{{
+              "main":[{{"hash":"{}","kind":"moved","object":"R1","after":"1"}},{{"hash":"{}","kind":"set","object":"R2","after":"4"}}],
+              "alt":[{{"hash":"{}","kind":"moved","object":"R1","after":"1"}},{{"hash":"{}","kind":"set","object":"R2","after":"{second_after}"}}]}}}}"#,
+            h(1),
+            h(2),
+            h(1),
+            h(3)
+        );
+        file(dir, "b.json", &text)
+    }
+
+    #[test]
+    fn branches_without_a_conflict_exit_0_and_with_one_exit_1() {
+        let dir = tempfile::tempdir().unwrap();
+        let same = branches_file(&dir, "4");
+        let (code, out, err) = run_args(&["branches", &same, "main", "alt"]);
+        assert_eq!(code, 0, "{out}{err}");
+        assert!(out.contains("\"class\": \"agree\""), "{out}");
+        assert!(out.contains("\"common\": 1"), "{out}");
+        let clash = branches_file(&dir, "5");
+        let (code, out, err) = run_args(&["branches", &clash, "main", "alt"]);
+        assert_eq!(code, 1, "{out}{err}");
+        assert!(out.contains("\"class\": \"conflict\""), "{out}");
+        assert!(err.contains("1 objects in conflict"), "{err}");
+    }
+
+    #[test]
+    fn branches_with_bad_input_exit_2() {
+        let dir = tempfile::tempdir().unwrap();
+        let ok = branches_file(&dir, "4");
+        assert_eq!(run_args(&["branches", &ok, "main", "nobody"]).0, 2);
+        assert_eq!(run_args(&["branches", &ok, "main"]).0, 2);
+        assert_eq!(run_args(&["branches", "missing.json", "a", "b"]).0, 2);
+        let junk = file(
+            &dir,
+            "j.json",
+            r#"{"branches":{"a":[{"hash":"x","kind":"k","object":"o"}]}}"#,
+        );
+        assert_eq!(run_args(&["branches", &junk, "a", "a"]).0, 2);
     }
 
     #[test]

@@ -19,6 +19,8 @@ pub struct Config {
     pub max_criteria: usize,
     /// Metrics that differ by no more than this fraction of the larger absolute value count as equal when judging domination (0: exact).
     pub equal_within: f64,
+    /// The most operations, over all the branches, that a branches file may hold.
+    pub max_branch_operations: usize,
 }
 
 impl Default for Config {
@@ -28,6 +30,7 @@ impl Default for Config {
             max_candidates: 10_000,
             max_criteria: 64,
             equal_within: 0.0,
+            max_branch_operations: 1_000_000,
         }
     }
 }
@@ -64,15 +67,17 @@ impl Config {
                     }
                     config.max_file_bytes = n;
                 }
-                "max_candidates" | "max_criteria" => {
+                "max_candidates" | "max_criteria" | "max_branch_operations" => {
                     let n: usize = value.parse().map_err(|_| bad())?;
                     if n == 0 {
                         return Err(bad());
                     }
                     if key == "max_candidates" {
                         config.max_candidates = n;
-                    } else {
+                    } else if key == "max_criteria" {
                         config.max_criteria = n;
+                    } else {
+                        config.max_branch_operations = n;
                     }
                 }
                 "equal_within" => {
