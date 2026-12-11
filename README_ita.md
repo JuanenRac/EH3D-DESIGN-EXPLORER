@@ -46,14 +46,14 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 68 test della base girano nella CI e passano. |
-| Test | 🟡 | I 89 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di gli strumenti che calcolano le cifre, con guasti iniettati e ripristino. |
+| Test | 🟡 | I 101 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di gli strumenti che calcolano le cifre, con guasti iniettati e ripristino. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
-| Funzione pianificata | 🟠 | Scritto: le alternative con parametri e cifre con fonte, l'insieme non dominato con chi batte ciascuna delle altre, la differenza tra due alternative e la griglia deterministica. Non scritto: il confronto dei rami della cronologia di progetto e qualsiasi ricerca più intelligente. |
-| Requisiti | 🟠 | 4 dei 5 requisiti sono a livello di prototipo; il confronto dei rami della cronologia è solo pianificato. Nessuno è validato. |
+| Funzione pianificata | 🟠 | Scritto: le alternative con parametri e cifre con fonte, l'insieme non dominato con chi batte ciascuna delle altre, la differenza tra due alternative e la griglia deterministica. Non scritto: l'unione dei rami e qualsiasi ricerca più intelligente. |
+| Requisiti | 🟠 | I 5 requisiti sono a livello di prototipo; il confronto dei rami della cronologia è scritto ed è stato eseguito solo su dati prodotti dai test. Nessuno è validato. |
 
 ## 🎯 Panoramica
 
-* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che controllano un insieme di alternative (`check`), mostrano dove si colloca ciascuna (`front`), elencano le differenze tra due (`compare`) e generano una scansione parametrica (`sweep`). **Pianificato:** il confronto dei rami della cronologia di progetto e un tipo di attività del server.
+* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che controllano un insieme di alternative (`check`), mostrano dove si colloca ciascuna (`front`), elencano le differenze tra due (`compare`) e generano una scansione parametrica (`sweep`). Confronta anche due rami della cronologia di un progetto in base a ciò che ciascuno ha fatto a ogni oggetto (`branches`): un oggetto toccato da un solo ramo, uno trattato allo stesso modo da entrambi, o uno modificato da entrambi in modo diverso (un conflitto); nulla viene unito. **Pianificato:** la lettura dei rami dallo strumento di progetto e un tipo di attività del server.
 
 ## 🧩 Ruolo in EH3D
 

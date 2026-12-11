@@ -46,14 +46,14 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 68 tests de la base tournent dans la CI et réussissent. |
-| Tests | 🟡 | Les 89 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les outils qui calculent les chiffres, avec pannes injectées et reprise. |
+| Tests | 🟡 | Les 101 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les outils qui calculent les chiffres, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
-| Fonction prévue | 🟠 | Écrit : les alternatives avec paramètres et chiffres sourcés, l'ensemble non dominé avec qui bat chacune des autres, la différence entre deux alternatives et la grille déterministe. Non écrit : la comparaison des branches de l'historique de conception et toute recherche plus fine. |
-| Exigences | 🟠 | 4 des 5 exigences sont au stade de prototype ; la comparaison des branches de l'historique est seulement prévue. Aucune n'est validée. |
+| Fonction prévue | 🟠 | Écrit : les alternatives avec paramètres et chiffres sourcés, l'ensemble non dominé avec qui bat chacune des autres, la différence entre deux alternatives et la grille déterministe. Non écrit : la fusion des branches et toute recherche plus fine. |
+| Exigences | 🟠 | Les 5 exigences sont au stade de prototype ; la comparaison des branches de l'historique est écrite et n'a tourné que sur des données faites par les tests. Aucune n'est validée. |
 
 ## 🎯 Présentation
 
-* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui contrôlent un ensemble d'alternatives (`check`), montrent où se situe chacune (`front`), listent les différences entre deux (`compare`) et génèrent un balayage paramétrique (`sweep`). **Prévu :** la comparaison des branches de l'historique de conception et un type de tâche du serveur.
+* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui contrôlent un ensemble d'alternatives (`check`), montrent où se situe chacune (`front`), listent les différences entre deux (`compare`) et génèrent un balayage paramétrique (`sweep`). Elle compare aussi deux branches de l'historique d'une conception selon ce que chacune a fait à chaque objet (`branches`) : un objet que seule une branche a touché, un que les deux ont traité pareil, ou un que les deux ont modifié différemment (un conflit) ; rien n'est fusionné. **Prévu :** la lecture des branches depuis l'outil de conception et un type de tâche du serveur.
 
 ## 🧩 Rôle dans EH3D
 

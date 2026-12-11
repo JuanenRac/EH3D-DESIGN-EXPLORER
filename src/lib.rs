@@ -16,6 +16,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+pub mod branches;
 pub mod cli;
 pub mod config;
 pub mod error;

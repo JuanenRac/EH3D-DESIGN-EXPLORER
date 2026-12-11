@@ -46,14 +46,14 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 68 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 89 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten der Tests selbst. Dazu gehört eine Simulation mit festem Seed für die Werkzeuge, die die Kennzahlen berechnen, mit eingespeisten Fehlern und Wiederherstellung. |
+| Tests | 🟡 | Die 101 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten der Tests selbst. Dazu gehört eine Simulation mit festem Seed für die Werkzeuge, die die Kennzahlen berechnen, mit eingespeisten Fehlern und Wiederherstellung. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
-| Geplante Funktion | 🟠 | Geschrieben: die Alternativen mit Parametern und Zahlen mit Quelle, die nicht dominierte Menge mit der Angabe, wer jede andere schlägt, der Unterschied zwischen zwei Alternativen und das deterministische Raster. Nicht geschrieben: der Vergleich von Zweigen der Entwurfshistorie und jede klügere Suche. |
-| Anforderungen | 🟠 | 4 der 5 Anforderungen sind im Prototyp; der Vergleich von Zweigen der Historie ist nur geplant. Keine ist validiert. |
+| Geplante Funktion | 🟠 | Geschrieben: die Alternativen mit Parametern und Zahlen mit Quelle, die nicht dominierte Menge mit der Angabe, wer jede andere schlägt, der Unterschied zwischen zwei Alternativen und das deterministische Raster. Nicht geschrieben: das Zusammenführen von Zweigen und jede klügere Suche. |
+| Anforderungen | 🟠 | Die 5 Anforderungen sind im Prototyp; der Vergleich von Zweigen der Historie ist geschrieben und lief nur mit Daten, die die Tests erzeugen. Keine ist validiert. |
 
 ## 🎯 Überblick
 
-* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die eine Menge von Alternativen prüfen (`check`), zeigen, wo jede steht (`front`), die Unterschiede zwischen zwei auflisten (`compare`) und einen Parameterdurchlauf erzeugen (`sweep`). **Geplant:** der Vergleich von Zweigen der Entwurfshistorie und eine Art Serveraufgabe.
+* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die eine Menge von Alternativen prüfen (`check`), zeigen, wo jede steht (`front`), die Unterschiede zwischen zwei auflisten (`compare`) und einen Parameterdurchlauf erzeugen (`sweep`). Es vergleicht auch zwei Zweige der Historie eines Entwurfs danach, was jeder mit jedem Objekt getan hat (`branches`): ein Objekt, das nur ein Zweig berührte, eines, das beide gleich behandelten, oder eines, das beide verschieden änderten (ein Konflikt); nichts wird zusammengeführt. **Geplant:** das Lesen der Zweige aus dem Entwurfswerkzeug und eine Art Serveraufgabe.
 
 ## 🧩 Rolle in EH3D
 

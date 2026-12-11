@@ -20,7 +20,7 @@ The environment to compare and analyse the alternatives of a design by cost, siz
 * It does not claim a single best solution.
 * It never applies a change without a reviewable difference.
 * It never creates or starts a machine job.
-* It does not compute the figures: they come from other tools, and it compares branches of the design history in no way yet (see `REQUIREMENTS.md`).
+* It does not compute the figures: they come from other tools, and it compares branches of the design history only as lists of operations in a file, without merging them (see `REQUIREMENTS.md`).
 * It does not claim that anything was proven with a real design: the evidence of every capability is `simulator` or `host-test`.
 
 ## Where it sits

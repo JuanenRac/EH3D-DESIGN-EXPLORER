@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **`branches` compares two branches of the history of a design by what each did to each object:** the operations of each branch are read as the history of the design writes them (the hash, the kind, the object and the value after; the other fields are ignored). What the two share from the start is counted, and the rest is grouped by object as only the first branch touched it, only the second, both did the same things in the same order (agree) or both changed it in different ways (conflict, exit code 1). Nothing is merged. The file is refused when a hash is not 64 lower-case hexadecimal digits, an operation has no kind or object, a branch holds an operation twice or a branch is written twice. New setting `max_branch_operations` (1 000 000 by default) bounds the file.
+- **12 more tests** of the Rust code for the above, among them a seeded campaign that checks that the comparison of two random branches mirrors when they are swapped. Written on a branch and run on one computer only (`cargo clippy -D warnings` and `cargo test`); nothing has run with a real history.
+
 - **Every code file carries the header of authorship with the mail of the author:** the name of the repository and the path of the file, the author with his mail and the licence; `tools/headers.py` writes it (`--write`) and `tools/ci_validate.py` fails on a code file without it.
 - **The validation of the repository refuses the address of a real machine of the workshop:** `tools/ci_validate.py` (the shared copy) fails when a tracked file holds it and asks for an address of the documentation range (192.0.2.0/24).
 - **A result that cannot be written ends with the exit code 2:** an error writing the result (a full disk, a closed pipe) was ignored and the program ended with 0 and a JSON cut short; every write and the flush at the end are now checked.
