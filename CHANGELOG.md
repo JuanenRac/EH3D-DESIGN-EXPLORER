@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.0.8] - Files are read with their size limit held, and a result that cannot be written is told, and two branches of the history of a design can be compared
 
 - **`branches` compares two branches of the history of a design by what each did to each object:** the operations of each branch are read as the history of the design writes them (the hash, the kind, the object and the value after; the other fields are ignored). What the two share from the start is counted, and the rest is grouped by object as only the first branch touched it, only the second, both did the same things in the same order (agree) or both changed it in different ways (conflict, exit code 1). Nothing is merged. The file is refused when a hash is not 64 lower-case hexadecimal digits, an operation has no kind or object, a branch holds an operation twice or a branch is written twice. New setting `max_branch_operations` (1 000 000 by default) bounds the file.
