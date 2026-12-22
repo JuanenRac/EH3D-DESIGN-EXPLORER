@@ -55,7 +55,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Testes | 🟡 | Os 101 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as ferramentas que calculam os valores, com falhas injetadas e recuperação. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: as alternativas com parâmetros e números com fonte, o conjunto não dominado com quem supera cada uma das outras, a diferença entre duas alternativas e a grelha determinista. Por escrever: a fusão de ramos e qualquer pesquisa mais esperta. |
-| Requisitos | 🟠 | Os 5 requisitos estão em protótipo; a comparação de ramos do histórico está escrita e só correu com dados feitos pelos testes. Nenhum está validado. |
+| Requisitos | 🟠 | Dos 32 requisitos, 26 estão implementados, 5 em protótipo e 1 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
 
 ## 🎯 Visão geral
 

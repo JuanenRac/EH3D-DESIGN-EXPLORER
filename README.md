@@ -55,7 +55,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Tests | 🟡 | 101 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the tools that compute the figures with injected faults and recovery. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
 | Planned function | 🟠 | Written: the alternatives with parameters and sourced figures, the non-dominated set with who beats each of the others, the difference between two alternatives and the deterministic grid. Not written: the merging of branches and any smarter search. |
-| Requirements | 🟠 | The 5 requirements are at prototype; the comparison of branches of the history is written and has only run on data made by the tests. None is validated. |
+| Requirements | 🟠 | Of the 32 requirements, 26 are implemented, 5 are at prototype and 1 are planned; none is validated, and everything has only run on data made by the tests. |
 
 ## 🎯 Overview
 
