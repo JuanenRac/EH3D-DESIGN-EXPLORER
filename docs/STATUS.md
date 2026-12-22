@@ -2,7 +2,7 @@
 
 ## Current state
 
-EH3D-DESIGN-EXPLORER is early code on a computer: a Rust library and a command line (`check`, `front`, `compare`, `branches`, `sweep`) that read a set of alternatives of a design with its criteria, check it, show the place of every alternative without naming a single best one, list what differs between two alternatives and generate the grid of a parametric sweep in a fixed order. A seeded twin of the tools that compute the figures injects three failures. All of it has run only on data made by its own tests; the comparison of branches is not written and no requirement is validated.
+EH3D-DESIGN-EXPLORER is early code on a computer: a Rust library and a command line (`check`, `front`, `compare`, `branches`, `sweep`) that read a set of alternatives of a design with its criteria, check it, show the place of every alternative without naming a single best one, list what differs between two alternatives and generate the grid of a parametric sweep in a fixed order. A seeded twin of the tools that compute the figures injects three failures. All of it has run only on data made by its own tests; `branches` only tells where two branches clash, and the merging of branches is not written; no requirement is validated.
 
 ## Capabilities
 

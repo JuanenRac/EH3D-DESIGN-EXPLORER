@@ -55,7 +55,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Tests | 🟡 | Les 101 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les outils qui calculent les chiffres, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Fonction prévue | 🟠 | Écrit : les alternatives avec paramètres et chiffres sourcés, l'ensemble non dominé avec qui bat chacune des autres, la différence entre deux alternatives et la grille déterministe. Non écrit : la fusion des branches et toute recherche plus fine. |
-| Exigences | 🟠 | Les 5 exigences sont au stade de prototype ; la comparaison des branches de l'historique est écrite et n'a tourné que sur des données faites par les tests. Aucune n'est validée. |
+| Exigences | 🟠 | Sur les 32 exigences, 26 sont mises en œuvre, 5 sont au stade de prototype et 1 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 
 ## 🎯 Présentation
 
