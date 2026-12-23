@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-169-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-177-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verifica di onestà - cosa funziona oggi:** una libreria Rust e una riga di comando che leggono un insieme di alternative (parametri e cifre che nominano ciascuna lo strumento e la versione che le ha prodotte) e i criteri con la loro direzione, controllano l'insieme (nomi ripetuti, cifre mancanti, cifre senza fonte, cifre di un criterio che lo studio non dichiara, nomi vuoti), mostrano il posto di ogni alternativa (non dominata, o dominata e da chi, senza indicare un'unica migliore), elencano ciò che differisce tra due alternative e generano la griglia di una scansione parametrica in ordine fisso. Tutto è stato eseguito solo su dati prodotti dai propri test. Non esistono: il calcolo delle cifre (vengono da altri strumenti), il confronto dei rami di una cronologia di progetto e qualsiasi ricerca oltre la semplice griglia.
+**Verifica di onestà - cosa funziona oggi:** una libreria Rust e una riga di comando che leggono un insieme di alternative (parametri e cifre che nominano ciascuna lo strumento e la versione che le ha prodotte) e i criteri con la loro direzione, controllano l'insieme (nomi ripetuti, cifre mancanti, cifre senza fonte, cifre di un criterio che lo studio non dichiara, nomi vuoti), mostrano il posto di ogni alternativa (non dominata, o dominata e da chi, senza indicare un'unica migliore), elencano ciò che differisce tra due alternative e generano la griglia di una scansione parametrica in ordine fisso. Tutto è stato eseguito solo su dati prodotti dai propri test. Non esistono: il calcolo delle cifre (vengono da altri strumenti), l'unione dei rami e qualsiasi ricerca oltre la semplice griglia. Scrive inoltre il confronto come documento nelle otto lingue della suite (`report --lang`), riunisce in uno studio le cifre scritte dagli strumenti (`collect`), verifica che uno studio sia la griglia della sua scansione (`verify`) e confronta due file di cronologia del progetto dopo averne controllato le catene di hash (`history`). Il formato della cronologia è letto secondo il codice dello strumento di cronologia ed è stato provato solo su file scritti dai test.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.0.9` |
 | Maturità | Impalcatura |
-| Test | 169 |
+| Test | 177 |
 | Stack tecnologico | Rust, Python 3.10+ |
 | Su hardware reale | Non ancora eseguito su hardware |
 
@@ -52,14 +52,14 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 68 test della base girano nella CI e passano. |
-| Test | 🟡 | I 101 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di gli strumenti che calcolano le cifre, con guasti iniettati e ripristino. |
+| Test | 🟡 | I 109 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di gli strumenti che calcolano le cifre, con guasti iniettati e ripristino. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Funzione pianificata | 🟠 | Scritto: le alternative con parametri e cifre con fonte, l'insieme non dominato con chi batte ciascuna delle altre, la differenza tra due alternative e la griglia deterministica. Non scritto: l'unione dei rami e qualsiasi ricerca più intelligente. |
-| Requisiti | 🟠 | Dei 32 requisiti, 26 sono implementati, 5 a livello di prototipo e 1 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
+| Requisiti | 🟠 | Dei 37 requisiti, 31 sono implementati, 5 a livello di prototipo e 1 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
 
 ## 🎯 Panoramica
 
-* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che controllano un insieme di alternative (`check`), mostrano dove si colloca ciascuna (`front`), elencano le differenze tra due (`compare`) e generano una scansione parametrica (`sweep`). Confronta anche due rami della cronologia di un progetto in base a ciò che ciascuno ha fatto a ogni oggetto (`branches`): un oggetto toccato da un solo ramo, uno trattato allo stesso modo da entrambi, o uno modificato da entrambi in modo diverso (un conflitto); nulla viene unito. **Pianificato:** la lettura dei rami dallo strumento di progetto e un tipo di attività del server.
+* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che controllano un insieme di alternative (`check`), mostrano dove si colloca ciascuna (`front`), elencano le differenze tra due (`compare`) e generano una scansione parametrica (`sweep`). Confronta anche due rami della cronologia di un progetto in base a ciò che ciascuno ha fatto a ogni oggetto (`branches`): un oggetto toccato da un solo ramo, uno trattato allo stesso modo da entrambi, o uno modificato da entrambi in modo diverso (un conflitto); nulla viene unito. **Pianificato:** un tipo di attività del server.
 
 ## 🧩 Ruolo in EH3D
 
@@ -89,7 +89,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Test
 
-Il codice ha 101 test (`cargo test`) e la base ne ha 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); tutti passano su un computer. La CI esegue il controllo del repository, quello delle immagini, i test della base e, per il codice Rust, il controllo del formato, clippy con gli avvisi trattati come errori e i test su Linux e Windows.
+Il codice ha 109 test (`cargo test`) e la base ne ha 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); tutti passano su un computer. La CI esegue il controllo del repository, quello delle immagini, i test della base e, per il codice Rust, il controllo del formato, clippy con gli avvisi trattati come errori e i test su Linux e Windows.
 
 ## 🏗️ Compilazione e rilascio
 

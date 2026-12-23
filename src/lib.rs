@@ -16,11 +16,14 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+pub mod assemble;
 pub mod branches;
 pub mod cli;
 pub mod config;
 pub mod error;
 pub mod explore;
+pub mod history;
+pub mod report;
 pub mod simulation;
 pub mod sweep;
 
@@ -41,6 +44,12 @@ pub enum Code {
     UnknownCriterion,
     /// The name of an alternative is empty or only blanks.
     EmptyName,
+    /// An alternative of a study that the sweep does not give.
+    NotInSweep,
+    /// An alternative the sweep gives that the study does not have.
+    MissingFromStudy,
+    /// An alternative whose parameters are not the ones the sweep gives it.
+    ParameterDiffers,
 }
 
 impl Code {
@@ -53,6 +62,9 @@ impl Code {
             Code::NotFinite => "PHOENIX-DEXP-004",
             Code::UnknownCriterion => "PHOENIX-DEXP-005",
             Code::EmptyName => "PHOENIX-DEXP-006",
+            Code::NotInSweep => "PHOENIX-DEXP-007",
+            Code::MissingFromStudy => "PHOENIX-DEXP-008",
+            Code::ParameterDiffers => "PHOENIX-DEXP-009",
         }
     }
 }

@@ -13,6 +13,8 @@ The environment to compare and analyse the alternatives of a design by cost, siz
 * Shows the non-dominated set (`front`) with, for every other alternative, who beats it; an alternative that lacks a figure is marked incomplete, left out of the comparison and hides no other.
 * Lists what differs between two alternatives, parameters and figures, with the better side (`compare`).
 * Generates the grid of a parametric sweep in a fixed order with no randomness, with the size of the grid limited before it is built (`sweep`).
+* Writes the comparison as a document in the eight languages of the suite (`report`), merges the figures that tools wrote into a study (`collect`) and checks a study against its sweep (`verify`).
+* Compares two history files of the design, after checking their chains of hashes (`history`).
 * Runs a seeded twin of the tools that compute the figures, with three failures injected and a recovery that runs the failed alternatives again.
 
 ## What it will not do
@@ -20,7 +22,7 @@ The environment to compare and analyse the alternatives of a design by cost, siz
 * It does not claim a single best solution.
 * It never applies a change without a reviewable difference.
 * It never creates or starts a machine job.
-* It does not compute the figures: they come from other tools, and it compares branches of the design history only as lists of operations in a file, without merging them (see `REQUIREMENTS.md`).
+* It does not compute the figures: they come from other tools, and it compares branches of the design history only from files, without merging them (see `REQUIREMENTS.md`).
 * It does not claim that anything was proven with a real design: the evidence of every capability is `simulator` or `host-test`.
 
 ## Where it sits

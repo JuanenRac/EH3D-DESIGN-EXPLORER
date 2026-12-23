@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because nothing of this program has been run with the alternatives of a real design or with the real tools that compute their figures.
 
-The register has 32 requirements: 26 implemented, 5 prototype, 1 planned and 0 validated. By progress: 26 done, 5 partial, 0 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 37 requirements: 31 implemented, 5 prototype, 1 planned and 0 validated. By progress: 31 done, 5 partial, 0 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -19,11 +19,11 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 
 | ID | Requirement | State | Progress | Evidence | Test | Limits |
 |---|---|---|---|---|---|---|
-| DEXP-001 | Define parametric alternatives of a design that can be rebuilt from their parameters. | prototype | partial | host-test | `src/simulation::the_difference_between_two_alternatives_lists_what_the_sweep_changed` | An alternative is a name, its parameters and its figures in a JSON file; the explorer does not compute the figures. |
+| DEXP-001 | Define parametric alternatives of a design that can be rebuilt from their parameters. | prototype | partial | host-test | `src/simulation::the_difference_between_two_alternatives_lists_what_the_sweep_changed` | An alternative is a name, its parameters and its figures in a JSON file; `verify` checks that a study is the grid of its sweep and `collect` merges figures that tools wrote; the explorer does not compute the figures. |
 | DEXP-002 | Deterministic parametric sweep. | prototype | partial | host-test | `src/sweep::the_same_specification_gives_the_same_alternatives` | The sweep is a plain grid in a fixed order with no randomness; searches with seeds are not written. |
 | DEXP-003 | Compare across criteria with the source of each figure. | prototype | partial | host-test | `src/explore::check_finds_duplicates_missing_sources_and_bad_numbers` | Every figure carries the tool and version that produced it and a figure without one is flagged; whether the source is real cannot be known. |
 | DEXP-004 | Trade-off view: no alternative is hidden by a single score. | prototype | partial | host-test | `src/explore::a_trade_off_keeps_both_and_a_dominated_one_names_who_beats_it` | The non-dominated set is shown with, for every other alternative, who beats it; the criteria and their direction are given by the study. |
-| DEXP-005 | Compare branches of the design history. | prototype | partial | host-test | `src/branches::objects_touched_by_both_agree_or_clash` | The `branches` command reads the operations of each branch as the history of the design writes them (a hash, a kind, an object and the value after), finds what the two share from the start and groups the rest by object: only one branch touched it, both did the same, or both changed it in different ways (a conflict, exit 1). Nothing is merged, the history is read from a file and not from the design tool, and nothing has run with a real history. |
+| DEXP-005 | Compare branches of the design history. | prototype | partial | host-test | `src/branches::objects_touched_by_both_agree_or_clash` | The `branches` command reads the operations of each branch as the history of the design writes them (a hash, a kind, an object and the value after), finds what the two share from the start and groups the rest by object: only one branch touched it, both did the same, or both changed it in different ways (a conflict, exit 1). `history` reads two history files of the design tool as they are written, after checking their chains. Nothing is merged, the design tool is not run, and nothing has run with a real history. |
 | DEXP-006 | A figure for a criterion the study does not declare is a finding. | implemented | done | host-test | `src/explore::a_figure_for_a_criterion_the_study_does_not_declare_is_a_finding` | - |
 | DEXP-007 | A name that is empty or only blanks is a finding. | implemented | done | host-test | `src/explore::a_name_that_is_empty_or_only_blanks_is_a_finding` | - |
 | DEXP-008 | The codes of the findings are all different and follow the numbers. | implemented | done | host-test | `src/explore::the_codes_are_all_different_and_follow_the_numbers` | - |
@@ -66,3 +66,13 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 | ID | Requirement | State | Progress | Evidence | Test | Limits |
 |---|---|---|---|---|---|---|
 | DEXP-032 | A list of a sweep with a repeated value is refused with the stable code `PHOENIX-DEXP-101`. | implemented | done | host-test | `src/sweep::a_list_with_a_repeated_value_is_refused_with_a_stable_code` | The values are compared as numbers, so 0 and -0 are the same value. |
+
+## Documents, figures and history files
+
+| ID | Requirement | State | Progress | Evidence | Test | Limits |
+|---|---|---|---|---|---|---|
+| DEXP-033 | The comparison is written as a document in the eight languages of the suite and names no best alternative. | implemented | done | host-test | `src/report::the_report_is_written_in_every_language_with_the_same_figures` | - |
+| DEXP-034 | The figures of several tools are merged into a study, each with its source. | implemented | done | host-test | `src/assemble::figures_of_several_tools_are_merged_with_their_sources` | - |
+| DEXP-035 | A figure that cannot be placed is refused and the study is left as it was. | implemented | done | host-test | `src/assemble::a_figure_that_cannot_be_placed_is_refused_and_the_study_is_left_as_it_was` | - |
+| DEXP-036 | A study is checked against the sweep it was made from. | implemented | done | host-test | `src/assemble::a_study_is_checked_against_the_sweep_it_was_made_from` | - |
+| DEXP-037 | A history file that was edited by hand is refused before it is compared. | implemented | done | host-test | `src/history::an_edited_history_is_refused_with_the_operation_that_broke` | - |

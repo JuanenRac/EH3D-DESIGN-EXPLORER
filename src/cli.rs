@@ -8,13 +8,17 @@
 //!
 //! Exit codes: 0 done and nothing found, 1 the study has findings (`check`, and also `front` and `compare`, which run the check first), 2 the input or the arguments are unusable.
 
-use crate::branches::Branches;
+use crate::assemble::{self, Figures};
+use crate::branches::{BranchComparison, Branches};
 use crate::config::Config;
 use crate::error::DexpError;
 use crate::explore::Study;
+use crate::history;
+use crate::report;
 use crate::sweep::{expand, SweepSpec};
 use eh3d_cli_kit::out::CheckedOut;
 use eh3d_cli_kit::text::one_line;
+use eh3d_i18n::Lang;
 use std::io::Write;
 use std::path::Path;
 
@@ -28,6 +32,12 @@ eh3d-design-explorer [--config FILE] <command>
                                           compare two branches of the history of a design by what each did to each object: only one touched it,
                                           both agree, or both changed it in different ways (a conflict, exit 1); nothing is merged
   sweep <spec.json>                       the grid of alternatives of a parametric sweep, in a fixed order
+  report [--lang CODE] <study.json>       the comparison as a document: criteria, every alternative with its figures and place, the tools they come from and
+                                          the findings (--lang: en, es, de, fr, it, ja, zh or pt; English when it is not given)
+  collect <study.json> <figures.json>...  merge the figures that tools wrote into the study and print it; an unknown alternative or criterion, a missing
+                                          source or two different figures for one place are refused
+  verify <spec.json> <study.json>         check that the alternatives of the study are the ones the sweep gives (exit 1 when they are not)
+  history <first.json> <second.json>      compare two history files of the design as two branches, after checking their chains of hashes (exit 1 on a conflict)
 
 `front` and `compare` run the check first: the findings go to the error output and the exit code is 1, but the answer is still printed.
 Exit codes: 0 done, 1 findings, 2 unusable input.
@@ -166,16 +176,52 @@ fn dispatch(
         ["branches", path, first, second] => {
             let set = Branches::from_json(&text(path)?, &config).map_err(Some)?;
             let comparison = set.compare(first, second).map_err(Some)?;
-            let _ = writeln!(out, "{}", pretty(&comparison));
-            if comparison.conflicts > 0 {
-                let _ = writeln!(
-                    err,
-                    "# {} objects in conflict: both branches changed them in different ways",
-                    comparison.conflicts
-                );
-                return Ok(1);
+            Ok(print_comparison(&comparison, out, err))
+        }
+        ["history", first, second] => {
+            let (a, b) = (text(first)?, text(second)?);
+            let comparison = history::compare((first, &a), (second, &b), &config).map_err(Some)?;
+            Ok(print_comparison(&comparison, out, err))
+        }
+        ["report", path] => {
+            let study = Study::from_json(&text(path)?, &config).map_err(Some)?;
+            let _ = write!(out, "{}", report::render(&study, &config, Lang::En));
+            Ok(if study.check().is_empty() { 0 } else { 1 })
+        }
+        ["report", "--lang", code, path] => {
+            let lang = Lang::ALL
+                .into_iter()
+                .find(|l| l.code() == *code)
+                .ok_or_else(|| {
+                    Some(DexpError::BadInput(format!(
+                        "`{code}` is not a language of the suite: en, es, de, fr, it, ja, zh or pt"
+                    )))
+                })?;
+            let study = Study::from_json(&text(path)?, &config).map_err(Some)?;
+            let _ = write!(out, "{}", report::render(&study, &config, lang));
+            Ok(if study.check().is_empty() { 0 } else { 1 })
+        }
+        ["collect", path, first, others @ ..] => {
+            let mut study = Study::from_json(&text(path)?, &config).map_err(Some)?;
+            let mut files = Vec::new();
+            for file in std::iter::once(first).chain(others) {
+                files.push(Figures::from_json(&text(file)?).map_err(Some)?);
             }
+            let added = assemble::collect(&mut study, &files).map_err(Some)?;
+            let _ = writeln!(out, "{}", pretty(&study));
+            let _ = writeln!(err, "# {added} figures added");
             Ok(0)
+        }
+        ["verify", spec, path] => {
+            let spec = SweepSpec::from_json(&text(spec)?).map_err(Some)?;
+            let study = Study::from_json(&text(path)?, &config).map_err(Some)?;
+            let findings = assemble::rebuild_check(&spec, &study, &config).map_err(Some)?;
+            for f in &findings {
+                let line = format!("{} [{}]: {}", f.code.as_str(), f.subject, f.message);
+                let _ = writeln!(out, "{}", one_line(&line));
+            }
+            let _ = writeln!(out, "# {} findings", findings.len());
+            Ok(i32::from(!findings.is_empty()))
         }
         ["sweep", path] => {
             let spec = SweepSpec::from_json(&text(path)?).map_err(Some)?;
@@ -185,6 +231,24 @@ fn dispatch(
         }
         _ => Err(None),
     }
+}
+
+/// The comparison of two branches as JSON; exit code 1 and a line on the error output when there is a conflict.
+fn print_comparison(
+    comparison: &BranchComparison,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
+    let _ = writeln!(out, "{}", pretty(comparison));
+    if comparison.conflicts > 0 {
+        let _ = writeln!(
+            err,
+            "# {} objects in conflict: both branches changed them in different ways",
+            comparison.conflicts
+        );
+        return 1;
+    }
+    0
 }
 
 fn pretty<T: serde::Serialize>(value: &T) -> String {
@@ -327,6 +391,58 @@ mod tests {
         let (code, out, _) = run_args(&["compare", &s, "cheap", "cheap"]);
         assert_eq!(code, 0);
         assert!(out.contains("# equal"), "{out}");
+    }
+
+    #[test]
+    fn report_collect_verify_and_history_work_on_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let spec = file(
+            &dir,
+            "w.json",
+            r#"{"prefix":"c","parameters":{"a_mm":[1,2]}}"#,
+        );
+        let study = file(
+            &dir,
+            "s.json",
+            r#"{"criteria":{"cost_eur":"min"},"candidates":[{"name":"c0001","parameters":{"a_mm":1}},{"name":"c0002","parameters":{"a_mm":2}}]}"#,
+        );
+        let figures = file(
+            &dir,
+            "f.json",
+            r#"{"source":"cost 1","figures":{"c0001":{"cost_eur":5},"c0002":{"cost_eur":4}}}"#,
+        );
+        let (code, out, err) = run_args(&["collect", &study, &figures]);
+        assert_eq!(code, 0, "{err}");
+        assert!(err.contains("# 2 figures added"), "{err}");
+        let full = file(&dir, "full.json", &out);
+        let (code, out, _) = run_args(&["report", "--lang", "es", &full]);
+        assert_eq!(code, 0);
+        assert!(out.starts_with("# Comparación de alternativas\n"), "{out}");
+        assert!(out.contains("| c0001 | 5 | dominada por c0002 |"), "{out}");
+        assert_eq!(run_args(&["report", &full]).0, 0);
+        assert_eq!(run_args(&["report", &study]).0, 1);
+        let (code, _, err) = run_args(&["report", "--lang", "xx", &full]);
+        assert_eq!(code, 2);
+        assert!(err.contains("not a language"), "{err}");
+        let (code, out, _) = run_args(&["verify", &spec, &full]);
+        assert_eq!(code, 0, "{out}");
+        let other = file(
+            &dir,
+            "x.json",
+            r#"{"prefix":"c","parameters":{"a_mm":[1,3]}}"#,
+        );
+        let (code, out, _) = run_args(&["verify", &other, &full]);
+        assert_eq!(code, 1);
+        assert!(out.contains("PHOENIX-DEXP-009 [c0002]"), "{out}");
+        let a = file(&dir, "a.json", &crate::history::tests::history("C1", "5"));
+        let b = file(&dir, "b.json", &crate::history::tests::history("C1", "6"));
+        let (code, out, err) = run_args(&["history", &a, &b]);
+        assert_eq!(code, 1, "{out}{err}");
+        assert!(out.contains("\"class\": \"conflict\""), "{out}");
+        assert_eq!(run_args(&["history", &a, &a]).0, 2);
+        assert_eq!(run_args(&["history", &a, &study]).0, 2);
+        assert_eq!(run_args(&["collect", &study]).0, 2);
+        assert_eq!(run_args(&["verify", &spec]).0, 2);
     }
 
     #[test]

@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `report` writes the comparison as a document (criteria, every alternative with its figures and place, the tools they come from and the findings) in the eight languages of the suite with `--lang` (en, es, de, fr, it, ja, zh, pt of Portugal). It names no best alternative. The translations have not been reviewed by a native speaker.
+- `collect` merges the figures that tools wrote (`{"source": "tool version", "figures": {...}}`) into a study; an unknown alternative or criterion, a missing source or two different figures for one place are refused and nothing is merged.
+- `verify` checks that the alternatives of a study are the ones its sweep gives (`PHOENIX-DEXP-007` not in the sweep, `PHOENIX-DEXP-008` missing from the study, `PHOENIX-DEXP-009` other parameters).
+- `history` compares two history files of the design as two branches, after checking their numbers, parents and hashes; an edited history is refused with the operation that broke. The format is read from the code of the history tool; no real history has been compared.
+
+### Fixed
+
+- The documents no longer say that branches of a design history cannot be compared.
+
 ## [0.0.9] - Shared command kit, one lint block and refreshed documents
 
 ### Changed

@@ -407,6 +407,9 @@ mod tests {
             Code::NotFinite,
             Code::UnknownCriterion,
             Code::EmptyName,
+            Code::NotInSweep,
+            Code::MissingFromStudy,
+            Code::ParameterDiffers,
         ];
         for (i, code) in all.iter().enumerate() {
             assert_eq!(code.as_str(), format!("PHOENIX-DEXP-{:03}", i + 1));

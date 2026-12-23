@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-169-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-177-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que leem um conjunto de alternativas (parâmetros e números que nomeiam cada um a ferramenta e a versão que os produziu) e os critérios com a sua direção, verificam o conjunto (nomes repetidos, números em falta, números sem fonte, números de um critério que o estudo não declara, nomes vazios), mostram o lugar de cada alternativa (não dominada, ou dominada e por quem, sem apontar uma única melhor), listam o que difere entre duas alternativas e geram a grelha de uma varredura paramétrica numa ordem fixa. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: o cálculo dos números (vêm de outras ferramentas), a comparação de ramos de um histórico de projeto e qualquer pesquisa além da grelha simples.
+**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que leem um conjunto de alternativas (parâmetros e números que nomeiam cada um a ferramenta e a versão que os produziu) e os critérios com a sua direção, verificam o conjunto (nomes repetidos, números em falta, números sem fonte, números de um critério que o estudo não declara, nomes vazios), mostram o lugar de cada alternativa (não dominada, ou dominada e por quem, sem apontar uma única melhor), listam o que difere entre duas alternativas e geram a grelha de uma varredura paramétrica numa ordem fixa. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: o cálculo dos números (vêm de outras ferramentas), a fusão de ramos e qualquer pesquisa além da grelha simples. Também escreve a comparação como documento nas oito línguas da suite (`report --lang`), junta num estudo os números que as ferramentas escreveram (`collect`), confirma que um estudo é a grelha da sua varredura (`verify`) e compara dois ficheiros de histórico do projeto depois de verificar as cadeias de hashes (`history`). O formato do histórico é lido a partir do código da ferramenta de histórico e só foi experimentado com ficheiros escritos pelos testes.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.0.9` |
 | Maturidade | Estrutura inicial |
-| Testes | 169 |
+| Testes | 177 |
 | Tecnologias | Rust, Python 3.10+ |
 | Em hardware real | Ainda não executado em hardware |
 
@@ -52,14 +52,14 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 68 testes da base correm na CI e passam. |
-| Testes | 🟡 | Os 101 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as ferramentas que calculam os valores, com falhas injetadas e recuperação. |
+| Testes | 🟡 | Os 109 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as ferramentas que calculam os valores, com falhas injetadas e recuperação. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: as alternativas com parâmetros e números com fonte, o conjunto não dominado com quem supera cada uma das outras, a diferença entre duas alternativas e a grelha determinista. Por escrever: a fusão de ramos e qualquer pesquisa mais esperta. |
-| Requisitos | 🟠 | Dos 32 requisitos, 26 estão implementados, 5 em protótipo e 1 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
+| Requisitos | 🟠 | Dos 37 requisitos, 31 estão implementados, 5 em protótipo e 1 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
 
 ## 🎯 Visão geral
 
-* **O que existe:** uma biblioteca e uma linha de comandos, sem janela, que verificam um conjunto de alternativas (`check`), mostram onde está cada uma (`front`), listam as diferenças entre duas (`compare`) e geram uma varredura paramétrica (`sweep`). Compara também dois ramos do histórico de um projeto pelo que cada um fez a cada objeto (`branches`): um objeto que só um ramo tocou, um que ambos trataram da mesma forma, ou um que ambos alteraram de forma diferente (um conflito); nada é fundido. **Planeado:** a leitura dos ramos a partir da ferramenta de projeto e um tipo de tarefa do servidor.
+* **O que existe:** uma biblioteca e uma linha de comandos, sem janela, que verificam um conjunto de alternativas (`check`), mostram onde está cada uma (`front`), listam as diferenças entre duas (`compare`) e geram uma varredura paramétrica (`sweep`). Compara também dois ramos do histórico de um projeto pelo que cada um fez a cada objeto (`branches`): um objeto que só um ramo tocou, um que ambos trataram da mesma forma, ou um que ambos alteraram de forma diferente (um conflito); nada é fundido. **Planeado:** um tipo de tarefa do servidor.
 
 ## 🧩 Papel no EH3D
 
@@ -89,7 +89,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testes
 
-O código tem 101 testes (`cargo test`) e a base tem 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
+O código tem 109 testes (`cargo test`) e a base tem 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
 
 ## 🏗️ Compilação e publicação
 

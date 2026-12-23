@@ -118,9 +118,11 @@ name = "eh3d-design-explorer"
 version = "0.0.9"
 dependencies = [
  "eh3d-cli-kit",
+ "eh3d-i18n",
  "eh3d-safepath",
  "serde",
  "serde_json",
+ "sha2",
  "tempfile",
  "thiserror",
 ]

@@ -2,7 +2,7 @@
   "repo": "EH3D-DESIGN-EXPLORER",
   "ecosystem": "eh3d",
   "tagline": "Planned: compare alternatives of a design and see the trade-offs instead of one claimed optimum.",
-  "description": "EH3D-DESIGN-EXPLORER is planned as an environment to compare and analyse design alternatives or branches. Today it has the base of every repository of the suite and a written scope, requirements and dependencies; no code has been written and nothing has been run on a machine.",
+  "description": "EH3D-DESIGN-EXPLORER compares alternatives of a design: it checks a study, shows the non-dominated set without naming a best one, writes the comparison as a document, merges figures that tools wrote, checks a study against its sweep and compares two history files of the design. It has run only on data made by its own tests.",
   "columns": [
     "WHO USES IT",
     "THIS REPOSITORY",
