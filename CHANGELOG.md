@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.0] - Reports, collected figures and history comparison
+
 ### Added
 
 - `report` writes the comparison as a document (criteria, every alternative with its figures and place, the tools they come from and the findings) in the eight languages of the suite with `--lang` (en, es, de, fr, it, ja, zh, pt of Portugal). It names no best alternative. The translations have not been reviewed by a native speaker.
