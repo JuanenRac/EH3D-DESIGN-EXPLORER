@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que leen un conjunto de alternativas (parámetros y cifras que nombran cada una la herramienta y la versión que las produjo) y los criterios con su dirección, comprueban el conjunto (nombres repetidos, cifras que faltan, cifras sin fuente, cifras de un criterio que el estudio no declara, nombres vacíos), muestran el lugar de cada alternativa (no dominada, o dominada y por quién, sin nombrar una única mejor), listan lo que difiere entre dos alternativas y generan la rejilla de un barrido paramétrico en un orden fijo. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: el cálculo de las cifras (vienen de otras herramientas), la fusión de ramas y cualquier búsqueda más allá de la rejilla simple. También escribe la comparación como documento en los ocho idiomas de la suite (`report --lang`), reúne en un estudio las cifras que escribieron las herramientas (`collect`), comprueba que un estudio es la rejilla de su barrido (`verify`) y compara dos ficheros de historial del diseño tras comprobar sus cadenas de hashes (`history`). El formato del historial se lee según el código de la herramienta de historial y solo se ha probado con ficheros escritos por las pruebas.
+**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que leen un conjunto de alternativas (parámetros y cifras que nombran cada una la herramienta y la versión que las produjo) y los criterios con su dirección, comprueban el conjunto (nombres repetidos, cifras que faltan, cifras sin fuente, cifras de un criterio que el estudio no declara, nombres vacíos), muestran el lugar de cada alternativa (no dominada, o dominada y por quién, sin nombrar una única mejor), listan lo que difiere entre dos alternativas y generan la rejilla de un barrido paramétrico en un orden fijo. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: el cálculo de las cifras (vienen de otras herramientas), la fusión de ramas y cualquier búsqueda más allá de la rejilla simple. También escribe la comparación como documento en los ocho idiomas de la suite (`report --lang`), reúne en un estudio las cifras que escribieron las herramientas (`collect`), comprueba que un estudio es la rejilla de su barrido (`verify`) y compara dos archivos de historial del diseño tras comprobar sus cadenas de hashes (`history`). El formato del historial se lee según el código de la herramienta de historial y solo se ha probado con archivos escritos por las pruebas.
 
 ---
 
@@ -93,7 +93,7 @@ El código tiene 109 pruebas (`cargo test`) y la base tiene 68 (`python -I -m un
 
 ## 🏗️ Compilación y publicación
 
-La versión vive en el fichero `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). `cargo build --release` compila la biblioteca y el programa `eh3d-design-explorer`; las versiones se publican en GitHub.
+La versión vive en el archivo `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). `cargo build --release` compila la biblioteca y el programa `eh3d-design-explorer`; las versiones se publican en GitHub.
 
 ## 📂 Estructura del repositorio
 
