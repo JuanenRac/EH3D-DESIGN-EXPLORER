@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because nothing of this program has been run with the alternatives of a real design or with the real tools that compute their figures.
 
-The register has 37 requirements: 31 implemented, 5 prototype, 1 planned and 0 validated. By progress: 31 done, 5 partial, 0 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 39 requirements: 33 implemented, 5 prototype, 1 planned and 0 validated. By progress: 33 done, 5 partial, 0 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -76,3 +76,5 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 | DEXP-035 | A figure that cannot be placed is refused and the study is left as it was. | implemented | done | host-test | `src/assemble::a_figure_that_cannot_be_placed_is_refused_and_the_study_is_left_as_it_was` | - |
 | DEXP-036 | A study is checked against the sweep it was made from. | implemented | done | host-test | `src/assemble::a_study_is_checked_against_the_sweep_it_was_made_from` | - |
 | DEXP-037 | A history file that was edited by hand is refused before it is compared. | implemented | done | host-test | `src/history::an_edited_history_is_refused_with_the_operation_that_broke` | - |
+| DEXP-038 | The figures of an alternative (errors, warnings, undecided) are taken from the verifier's report of it, and a report with a required area not run is refused. | implemented | done | host-test | `flow::a_report_with_an_area_not_run_gives_no_figures` | - |
+| DEXP-039 | The example of the flow between the programs gives the same study from the verifier's reports. | implemented | done | host-test | `flow::the_reports_of_the_verifier_become_the_study_of_the_two_revisions` | - |

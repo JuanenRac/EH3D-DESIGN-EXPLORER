@@ -1,0 +1,10 @@
+{
+  "source": "eh3d-design-verifier report 47943575e374055a",
+  "figures": {
+    "r2": {
+      "errors": 0.0,
+      "undecided": 0.0,
+      "warnings": 1.0
+    }
+  }
+}

@@ -34,6 +34,8 @@ eh3d-design-explorer [--config FILE] <command>
   sweep <spec.json>                       the grid of alternatives of a parametric sweep, in a fixed order
   report [--lang CODE] <study.json>       the comparison as a document: criteria, every alternative with its figures and place, the tools they come from and
                                           the findings (--lang: en, es, de, fr, it, ja, zh or pt; English when it is not given)
+  figures <alternative> <report.json>     the figures of one alternative (errors, warnings, undecided) from the verifier's report of it (report --json),
+                                          as a file that `collect` reads
   collect <study.json> <figures.json>...  merge the figures that tools wrote into the study and print it; an unknown alternative or criterion, a missing
                                           source or two different figures for one place are refused
   verify <spec.json> <study.json>         check that the alternatives of the study are the ones the sweep gives (exit 1 when they are not)
@@ -204,6 +206,11 @@ fn dispatch(
             let study = Study::from_json(&text(path)?, &config).map_err(Some)?;
             let _ = write!(out, "{}", report::render(&study, &config, lang));
             Ok(if study.check().is_empty() { 0 } else { 1 })
+        }
+        ["figures", alternative, report] => {
+            let figures = assemble::figures_of_report(alternative, &text(report)?).map_err(Some)?;
+            let _ = writeln!(out, "{}", pretty(&figures));
+            Ok(0)
         }
         ["collect", path, first, others @ ..] => {
             let mut study = Study::from_json(&text(path)?, &config).map_err(Some)?;

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "errors": "min",
+    "undecided": "min",
+    "warnings": "min"
+  },
+  "candidates": [
+    {
+      "name": "r1"
+    },
+    {
+      "name": "r2"
+    }
+  ]
+}
