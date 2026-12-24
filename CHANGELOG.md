@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.1] - The flow between the five traceability programs
+
 ### Added
 
 - **`figures`:** the errors, warnings and undecided findings of the verifier's report of an alternative (`report --json`) as a figures file that `collect` reads.
