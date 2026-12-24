@@ -6,7 +6,7 @@ EH3D-DESIGN-EXPLORER is early code on a computer: a Rust library and a command l
 
 ## Capabilities
 
-The official state of each capability is in `REQUIREMENTS.md`. The register has 37 requirements: 31 implemented, 5 prototype, 1 planned and 0 validated. By progress: 31 done, 5 partial, 0 pending and 1 blocked. This page never states a state that `REQUIREMENTS.md` does not.
+The official state of each capability is in `REQUIREMENTS.md`. The register has 39 requirements: 33 implemented, 5 prototype, 1 planned and 0 validated. By progress: 33 done, 5 partial, 0 pending and 1 blocked. This page never states a state that `REQUIREMENTS.md` does not.
 
 ## Open questions
 

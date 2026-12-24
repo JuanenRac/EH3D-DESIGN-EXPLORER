@@ -15,11 +15,11 @@ use crate::error::DexpError;
 use crate::explore::{unique_map, Finding, Metric, Study};
 use crate::sweep::{expand, SweepSpec};
 use crate::Code;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 /// The figures of one run of a tool.
-#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Figures {
     /// The tool and its version.
@@ -56,6 +56,68 @@ impl Figures {
         }
         Ok(figures)
     }
+}
+
+/// What is read of a report of EH3D-DESIGN-VERIFIER (`report --json`); the rest of it is not needed here.
+#[derive(Deserialize)]
+struct Report {
+    findings: Vec<ReportFinding>,
+    problems: Vec<ReportProblem>,
+    hash: String,
+}
+
+#[derive(Deserialize)]
+struct ReportFinding {
+    severity: String,
+    state: String,
+}
+
+#[derive(Deserialize)]
+struct ReportProblem {
+    code: String,
+}
+
+/// The code of the verifier for a required area that was not run.
+const AREA_NOT_RUN: &str = "PHOENIX-DVER-005";
+
+/// The figures of one alternative from the verifier's report of it: the confirmed errors, the confirmed warnings and the findings (other than information)
+/// that could not be decided. A report that says a required area was not run is refused: a count of nothing found there would look like a good figure.
+pub fn figures_of_report(alternative: &str, text: &str) -> Result<Figures, DexpError> {
+    let bad = |message: &str| DexpError::BadInput(message.into());
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    if !text.trim_start().starts_with('{') {
+        return Err(DexpError::BadJson("a JSON object was expected".into()));
+    }
+    let report: Report =
+        serde_json::from_str(text).map_err(|e| DexpError::BadJson(e.to_string()))?;
+    if alternative.trim().is_empty() {
+        return Err(bad("the alternative needs a name"));
+    }
+    if report.hash.len() != 64 || !report.hash.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err(bad("the report has no hash of 64 hexadecimal digits"));
+    }
+    if report.problems.iter().any(|p| p.code == AREA_NOT_RUN) {
+        return Err(bad("the report says that a required area was not run"));
+    }
+    let count = |state: &str, severity: &str| {
+        report
+            .findings
+            .iter()
+            .filter(|f| f.state == state && f.severity == severity)
+            .count() as f64
+    };
+    let row = BTreeMap::from([
+        ("errors".to_string(), count("confirmed", "error")),
+        ("warnings".to_string(), count("confirmed", "warning")),
+        (
+            "undecided".to_string(),
+            count("inconclusive", "error") + count("inconclusive", "warning"),
+        ),
+    ]);
+    Ok(Figures {
+        source: format!("eh3d-design-verifier report {}", &report.hash[..16]),
+        figures: BTreeMap::from([(alternative.to_string(), row)]),
+    })
 }
 
 /// Merge the figures of the files into the study. The study is changed only when every figure can be merged.
