@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-177-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-180-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine Rust-Bibliothek und eine Befehlszeile, die eine Menge von Alternativen (Parameter und Zahlen, die jeweils Werkzeug und Version ihrer Herkunft nennen) und die Kriterien mit ihrer Richtung lesen, die Menge prüfen (doppelte Namen, fehlende Zahlen, Zahlen ohne Quelle, Zahlen für ein nicht deklariertes Kriterium, leere Namen), den Platz jeder Alternative zeigen (nicht dominiert, oder dominiert und von wem, ohne eine einzige beste zu nennen), den Unterschied zwischen zwei Alternativen auflisten und das Raster eines Parameterdurchlaufs in fester Reihenfolge erzeugen. Alles lief nur mit Daten der eigenen Tests. Es fehlen: die Berechnung der Zahlen (sie kommen von anderen Werkzeugen), das Zusammenführen von Zweigen und jede Suche jenseits des einfachen Rasters. Außerdem schreibt es den Vergleich als Dokument in den acht Sprachen der Suite (`report --lang`), führt die von Werkzeugen geschriebenen Zahlen in eine Studie zusammen (`collect`), prüft, dass eine Studie das Raster ihres Durchlaufs ist (`verify`), und vergleicht zwei Historiendateien des Entwurfs, nachdem es ihre Hash-Ketten geprüft hat (`history`). Das Historienformat ist nach dem Code des Historienwerkzeugs gelesen und nur mit Dateien erprobt, die die Tests geschrieben haben.
+**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine Rust-Bibliothek und eine Befehlszeile, die eine Menge von Alternativen (Parameter und Zahlen, die jeweils Werkzeug und Version ihrer Herkunft nennen) und die Kriterien mit ihrer Richtung lesen, die Menge prüfen (doppelte Namen, fehlende Zahlen, Zahlen ohne Quelle, Zahlen für ein nicht deklariertes Kriterium, leere Namen), den Platz jeder Alternative zeigen (nicht dominiert, oder dominiert und von wem, ohne eine einzige beste zu nennen), den Unterschied zwischen zwei Alternativen auflisten und das Raster eines Parameterdurchlaufs in fester Reihenfolge erzeugen. Alles lief nur mit Daten der eigenen Tests. Es fehlen: die Berechnung der Zahlen (sie kommen von anderen Werkzeugen), das Zusammenführen von Zweigen und jede Suche jenseits des einfachen Rasters. Außerdem schreibt es den Vergleich als Dokument in den acht Sprachen der Suite (`report --lang`), führt die von Werkzeugen geschriebenen Zahlen in eine Studie zusammen (`collect`), prüft, dass eine Studie das Raster ihres Durchlaufs ist (`verify`), und vergleicht zwei Historiendateien des Entwurfs, nachdem es ihre Hash-Ketten geprüft hat (`history`). Das Historienformat ist nach dem Code des Historienwerkzeugs gelesen und nur mit Dateien erprobt, die die Tests geschrieben haben. `figures` übernimmt Fehler, Warnungen und unentschiedene Befunde einer Alternative aus dem JSON-Bericht des Design-Prüfers als Kennzahlendatei, die `collect` liest.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Reifegrad | Gerüst |
-| Tests | 177 |
+| Tests | 180 |
 | Technologie-Stack | Rust, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -52,14 +52,14 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 68 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 109 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten der Tests selbst. Dazu gehört eine Simulation mit festem Seed für die Werkzeuge, die die Kennzahlen berechnen, mit eingespeisten Fehlern und Wiederherstellung. |
+| Tests | 🟡 | Die 112 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten der Tests selbst. Dazu gehört eine Simulation mit festem Seed für die Werkzeuge, die die Kennzahlen berechnen, mit eingespeisten Fehlern und Wiederherstellung. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: die Alternativen mit Parametern und Zahlen mit Quelle, die nicht dominierte Menge mit der Angabe, wer jede andere schlägt, der Unterschied zwischen zwei Alternativen und das deterministische Raster. Nicht geschrieben: das Zusammenführen von Zweigen und jede klügere Suche. |
-| Anforderungen | 🟠 | Von den 37 Anforderungen sind 31 umgesetzt, 5 im Prototyp und 1 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
+| Anforderungen | 🟠 | Von den 39 Anforderungen sind 33 umgesetzt, 5 im Prototyp und 1 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 
 ## 🎯 Überblick
 
-* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die eine Menge von Alternativen prüfen (`check`), zeigen, wo jede steht (`front`), die Unterschiede zwischen zwei auflisten (`compare`) und einen Parameterdurchlauf erzeugen (`sweep`). Es vergleicht auch zwei Zweige der Historie eines Entwurfs danach, was jeder mit jedem Objekt getan hat (`branches`): ein Objekt, das nur ein Zweig berührte, eines, das beide gleich behandelten, oder eines, das beide verschieden änderten (ein Konflikt); nichts wird zusammengeführt. **Geplant:** eine Art Serveraufgabe.
+* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die eine Menge von Alternativen prüfen (`check`), zeigen, wo jede steht (`front`), die Unterschiede zwischen zwei auflisten (`compare`) und einen Parameterdurchlauf erzeugen (`sweep`). Es vergleicht auch zwei Zweige der Historie eines Entwurfs danach, was jeder mit jedem Objekt getan hat (`branches`): ein Objekt, das nur ein Zweig berührte, eines, das beide gleich behandelten, oder eines, das beide verschieden änderten (ein Konflikt); nichts wird zusammengeführt. `figures` übernimmt Fehler, Warnungen und unentschiedene Befunde einer Alternative aus dem JSON-Bericht des Design-Prüfers als Kennzahlendatei, die `collect` liest. **Geplant:** eine Art Serveraufgabe.
 
 ## 🧩 Rolle in EH3D
 
@@ -81,6 +81,7 @@ Für die Prüfungen brauchst du Python 3.10 oder neuer, für den Code eine Rust-
 cargo build --release
 cargo test
 cargo run -- check <study.json>
+cargo run -- figures <alternative> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +90,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Der Code hat 109 Tests (`cargo test`), die Basis hat 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
+Der Code hat 112 Tests (`cargo test`), die Basis hat 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -112,10 +113,11 @@ EH3D-DESIGN-EXPLORER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          Beziehungen zu anderen Repositories und Bedrohungsmodell
 │   ├── DECISIONS.md STATUS.md                   hier geltende Entscheidungen und ehrlicher Status
 │   ├── NOT_YET.md RULES.md                      Ideen für später und Regeln zum Schreiben von Code
+│   ├── SUITE_FLOW.md                            ein Beispielprojekt durch fünf Programme
 │   └── adr/                                     die angenommenen Entscheidungsprotokolle
 ├── AGENTS.md                                    Regeln für alle, die das Repository ändern
 ├── src/                                         die Bibliothek und die Befehlszeile
-├── tests/                                       der Test, der das Anforderungsregister wahr hält
+├── tests/                                       Tests, auch für Anforderungen und Ablauf
 ├── Cargo.toml Cargo.lock deny.toml              Rust-Paket und Richtlinie der Abhängigkeiten
 ├── rust-toolchain.toml                          die festgelegte Rust-Toolchain
 ├── tools/                                       die Repository-Prüfung, ihre Tests und die Bild-Werkzeuge
@@ -158,6 +160,7 @@ README und Texte gibt es auf Englisch, Spanisch, Französisch, Italienisch, Deut
 * [Anforderungen](docs/REQUIREMENTS.md): das Register der Fähigkeiten, der Stand jeder einzelnen und der Test, der sie zeigt.
 * [Stand](docs/STATUS.md): was es gibt, was fehlt und was noch offen ist.
 * [Noch nicht](docs/NOT_YET.md): gute Ideen, die in dieser Version fehlen.
+* [Ablauf zwischen den Programmen](docs/SUITE_FLOW.md): ein Beispielprojekt durch fünf Programme der Suite, Schritt für Schritt.
 * [Regeln für Änderungen am Repository](AGENTS.md): die Regeln für alle, die das Repository ändern.
 
 ## 🤝 Mitwirken und Community

@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-177-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-180-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Vérification d'honnêteté - ce qui tourne aujourd'hui :** une bibliothèque Rust et une ligne de commande qui lisent un ensemble d'alternatives (paramètres et chiffres qui nomment chacun l'outil et la version qui les ont produits) et les critères avec leur sens, contrôlent l'ensemble (noms répétés, chiffres manquants, chiffres sans source, chiffres d'un critère que l'étude ne déclare pas, noms vides), montrent la place de chaque alternative (non dominée, ou dominée et par qui, sans nommer un unique meilleur), listent ce qui diffère entre deux alternatives et génèrent la grille d'un balayage paramétrique dans un ordre fixe. Tout n'a tourné que sur des données faites par ses propres tests. N'existent pas : le calcul des chiffres (ils viennent d'autres outils), la fusion des branches et toute recherche au-delà de la grille simple. Elle écrit aussi la comparaison sous forme de document dans les huit langues de la suite (`report --lang`), réunit dans une étude les chiffres écrits par les outils (`collect`), vérifie qu'une étude est bien la grille de son balayage (`verify`) et compare deux fichiers d'historique de la conception après avoir contrôlé leurs chaînes de hachage (`history`). Le format de l'historique est lu d'après le code de l'outil d'historique et n'a été essayé que sur des fichiers écrits par les tests.
+**Vérification d'honnêteté - ce qui tourne aujourd'hui :** une bibliothèque Rust et une ligne de commande qui lisent un ensemble d'alternatives (paramètres et chiffres qui nomment chacun l'outil et la version qui les ont produits) et les critères avec leur sens, contrôlent l'ensemble (noms répétés, chiffres manquants, chiffres sans source, chiffres d'un critère que l'étude ne déclare pas, noms vides), montrent la place de chaque alternative (non dominée, ou dominée et par qui, sans nommer un unique meilleur), listent ce qui diffère entre deux alternatives et génèrent la grille d'un balayage paramétrique dans un ordre fixe. Tout n'a tourné que sur des données faites par ses propres tests. N'existent pas : le calcul des chiffres (ils viennent d'autres outils), la fusion des branches et toute recherche au-delà de la grille simple. Elle écrit aussi la comparaison sous forme de document dans les huit langues de la suite (`report --lang`), réunit dans une étude les chiffres écrits par les outils (`collect`), vérifie qu'une étude est bien la grille de son balayage (`verify`) et compare deux fichiers d'historique de la conception après avoir contrôlé leurs chaînes de hachage (`history`). Le format de l'historique est lu d'après le code de l'outil d'historique et n'a été essayé que sur des fichiers écrits par les tests. `figures` reprend les erreurs, avertissements et constats non tranchés d'une alternative à partir du rapport JSON du vérificateur de conception, dans un fichier de chiffres que lit `collect`.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Maturité | Échafaudage |
-| Tests | 177 |
+| Tests | 180 |
 | Pile technique | Rust, Python 3.10+ |
 | Sur du matériel réel | Pas encore exécuté sur du matériel |
 
@@ -52,14 +52,14 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 68 tests de la base tournent dans la CI et réussissent. |
-| Tests | 🟡 | Les 109 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les outils qui calculent les chiffres, avec pannes injectées et reprise. |
+| Tests | 🟡 | Les 112 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les outils qui calculent les chiffres, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Fonction prévue | 🟠 | Écrit : les alternatives avec paramètres et chiffres sourcés, l'ensemble non dominé avec qui bat chacune des autres, la différence entre deux alternatives et la grille déterministe. Non écrit : la fusion des branches et toute recherche plus fine. |
-| Exigences | 🟠 | Sur les 37 exigences, 31 sont mises en œuvre, 5 sont au stade de prototype et 1 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
+| Exigences | 🟠 | Sur les 39 exigences, 33 sont mises en œuvre, 5 sont au stade de prototype et 1 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 
 ## 🎯 Présentation
 
-* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui contrôlent un ensemble d'alternatives (`check`), montrent où se situe chacune (`front`), listent les différences entre deux (`compare`) et génèrent un balayage paramétrique (`sweep`). Elle compare aussi deux branches de l'historique d'une conception selon ce que chacune a fait à chaque objet (`branches`) : un objet que seule une branche a touché, un que les deux ont traité pareil, ou un que les deux ont modifié différemment (un conflit) ; rien n'est fusionné. **Prévu :** un type de tâche du serveur.
+* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui contrôlent un ensemble d'alternatives (`check`), montrent où se situe chacune (`front`), listent les différences entre deux (`compare`) et génèrent un balayage paramétrique (`sweep`). Elle compare aussi deux branches de l'historique d'une conception selon ce que chacune a fait à chaque objet (`branches`) : un objet que seule une branche a touché, un que les deux ont traité pareil, ou un que les deux ont modifié différemment (un conflit) ; rien n'est fusionné. `figures` reprend les erreurs, avertissements et constats non tranchés d'une alternative à partir du rapport JSON du vérificateur de conception, dans un fichier de chiffres que lit `collect`. **Prévu :** un type de tâche du serveur.
 
 ## 🧩 Rôle dans EH3D
 
@@ -81,6 +81,7 @@ Il faut Python 3.10 ou plus récent pour les contrôles et une chaîne d'outils 
 cargo build --release
 cargo test
 cargo run -- check <study.json>
+cargo run -- figures <alternative> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +90,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Le code a 109 tests (`cargo test`) et la base en a 68 (`python -I -m unittest discover -s tools -p "test_*.py"`) ; tous réussissent sur un ordinateur. La CI exécute le contrôle du dépôt, celui des images, les tests de la base et, pour le code Rust, la vérification du format, clippy avec les avertissements traités comme des erreurs et les tests sous Linux et Windows.
+Le code a 112 tests (`cargo test`) et la base en a 68 (`python -I -m unittest discover -s tools -p "test_*.py"`) ; tous réussissent sur un ordinateur. La CI exécute le contrôle du dépôt, celui des images, les tests de la base et, pour le code Rust, la vérification du format, clippy avec les avertissements traités comme des erreurs et les tests sous Linux et Windows.
 
 ## 🏗️ Compilation et publication
 
@@ -112,10 +113,11 @@ EH3D-DESIGN-EXPLORER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relations avec d'autres dépôts et modèle de menaces
 │   ├── DECISIONS.md STATUS.md                   décisions applicables ici et état honnête
 │   ├── NOT_YET.md RULES.md                      idées pour plus tard et règles d'écriture du code
+│   ├── SUITE_FLOW.md                            un projet d'exemple à travers cinq programmes
 │   └── adr/                                     les décisions acceptées
 ├── AGENTS.md                                    règles pour quiconque modifie le dépôt
 ├── src/                                         la bibliothèque et la ligne de commande
-├── tests/                                       le test qui garde vrai le registre des exigences
+├── tests/                                       tests, dont les exigences et le flux
 ├── Cargo.toml Cargo.lock deny.toml              paquet Rust et politique des dépendances
 ├── rust-toolchain.toml                          la toolchain Rust épinglée
 ├── tools/                                       le contrôle du dépôt, ses tests et les outils des images
@@ -158,6 +160,7 @@ Le README et les textes existent en anglais, espagnol, français, italien, allem
 * [Exigences](docs/REQUIREMENTS.md): le registre des capacités, l'état de chacune et le test qui la montre.
 * [État](docs/STATUS.md): ce qui existe, ce qui manque et ce qui reste ouvert.
 * [Pas encore](docs/NOT_YET.md): de bonnes idées laissées de côté dans cette version.
+* [Flux entre les programmes](docs/SUITE_FLOW.md): un projet d'exemple à travers cinq programmes de la suite, étape par étape.
 * [Règles pour modifier le dépôt](AGENTS.md): les règles pour qui modifie le dépôt.
 
 ## 🤝 Contribuer et communauté

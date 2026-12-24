@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-177-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-180-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**诚实性核对 - 今天真正能运行的内容：** 一个 Rust 库和一个命令行，读取一组备选方案（参数，以及各自注明产生它们的工具和版本的数值）和带方向的准则，检查这组方案（重名、缺失的数值、没有来源的数值、研究未声明的准则的数值、空名称），显示每个方案的位置（非被支配，或被支配以及被谁支配，不指定唯一的最优），列出两个方案之间的差异，并按固定顺序生成参数扫描的网格。所有这些只用自身测试生成的数据运行过。尚不存在：数值的计算（它们来自其他工具）、分支的合并，以及简单网格之外的任何搜索。它还能用套件的八种语言把比较结果写成文档（`report --lang`），把各工具写出的数值汇总到研究中（`collect`），核对研究是否就是其参数扫描的网格（`verify`），并在检查哈希链之后比较两个设计历史文件（`history`）。历史格式按照历史工具的代码读取，只用测试编写的文件试过。
+**诚实性核对 - 今天真正能运行的内容：** 一个 Rust 库和一个命令行，读取一组备选方案（参数，以及各自注明产生它们的工具和版本的数值）和带方向的准则，检查这组方案（重名、缺失的数值、没有来源的数值、研究未声明的准则的数值、空名称），显示每个方案的位置（非被支配，或被支配以及被谁支配，不指定唯一的最优），列出两个方案之间的差异，并按固定顺序生成参数扫描的网格。所有这些只用自身测试生成的数据运行过。尚不存在：数值的计算（它们来自其他工具）、分支的合并，以及简单网格之外的任何搜索。它还能用套件的八种语言把比较结果写成文档（`report --lang`），把各工具写出的数值汇总到研究中（`collect`），核对研究是否就是其参数扫描的网格（`verify`），并在检查哈希链之后比较两个设计历史文件（`history`）。历史格式按照历史工具的代码读取，只用测试编写的文件试过。`figures` 从设计验证器的 JSON 报告中取得某个方案的错误、警告和未决问题数量，生成供 `collect` 读取的数值文件。
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.1.0` |
 | 成熟度 | 脚手架 |
-| 测试 | 177 |
+| 测试 | 180 |
 | 技术栈 | Rust, Python 3.10+ |
 | 真实硬件 | 尚未在硬件上运行 |
 
@@ -52,14 +52,14 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 仓库检查 | 🟡 | 仓库检查、图片检查以及基础部分的 68 个测试都在 CI 中运行并通过。 |
-| 测试 | 🟡 | Rust 代码的 109 个测试和基础部分的 68 个测试在计算机上通过。它们只使用测试自己生成的数据。其中包括对计算数值的工具的固定种子模拟，含注入故障与恢复。 |
+| 测试 | 🟡 | Rust 代码的 112 个测试和基础部分的 68 个测试在计算机上通过。它们只使用测试自己生成的数据。其中包括对计算数值的工具的固定种子模拟，含注入故障与恢复。 |
 | 真实硬件 | 🟠 | 没有在任何机器或电路板上运行过：这里没有任何内容在硬件上试过。 |
 | 计划的功能 | 🟠 | 已编写：带参数和有来源数值的备选方案、注明谁胜过其他每个方案的非被支配集合、两个方案之间的差异，以及确定性的网格。未编写：分支的合并和更聪明的搜索。 |
-| 需求 | 🟠 | 在 37 项需求中，31 项已实现，5 项处于原型阶段，1 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
+| 需求 | 🟠 | 在 39 项需求中，33 项已实现，5 项处于原型阶段，1 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
 
 ## 🎯 概述
 
-* **已有内容：** 一个无窗口的库和命令行，检查一组备选方案（`check`）、显示每个方案所处位置（`front`）、列出两个方案的差异（`compare`），并生成参数扫描（`sweep`）。 它还会按每个分支对每个对象所做的事来比较设计历史的两个分支（`branches`）：只有一个分支动过的对象、两者处理一致的对象，或两者改法不同的对象（冲突）；不会合并任何内容。 **计划中：** 一种服务器任务。
+* **已有内容：** 一个无窗口的库和命令行，检查一组备选方案（`check`）、显示每个方案所处位置（`front`）、列出两个方案的差异（`compare`），并生成参数扫描（`sweep`）。 它还会按每个分支对每个对象所做的事来比较设计历史的两个分支（`branches`）：只有一个分支动过的对象、两者处理一致的对象，或两者改法不同的对象（冲突）；不会合并任何内容。 `figures` 从设计验证器的 JSON 报告中取得某个方案的错误、警告和未决问题数量，生成供 `collect` 读取的数值文件。 **计划中：** 一种服务器任务。
 
 ## 🧩 在 EH3D 中的角色
 
@@ -81,6 +81,7 @@ EH3D-DESIGN-EXPLORER 是 EH3D Fabrication Suite 的 PHOENIX 系列的一部分�
 cargo build --release
 cargo test
 cargo run -- check <study.json>
+cargo run -- figures <alternative> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +90,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 测试
 
-代码有 109 个测试（`cargo test`），基础部分有 68 个（`python -I -m unittest discover -s tools -p "test_*.py"`）；全部在计算机上通过。CI 运行仓库检查、图片检查、基础部分的测试，并对 Rust 代码在 Linux 和 Windows 上运行格式检查、把警告当作错误的 clippy 以及测试。
+代码有 112 个测试（`cargo test`），基础部分有 68 个（`python -I -m unittest discover -s tools -p "test_*.py"`）；全部在计算机上通过。CI 运行仓库检查、图片检查、基础部分的测试，并对 Rust 代码在 Linux 和 Windows 上运行格式检查、把警告当作错误的 clippy 以及测试。
 
 ## 🏗️ 构建与发布
 
@@ -112,10 +113,11 @@ EH3D-DESIGN-EXPLORER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          与其他仓库的关系和威胁模型
 │   ├── DECISIONS.md STATUS.md                   适用的决策和如实的状态
 │   ├── NOT_YET.md RULES.md                      留待以后的想法和编写代码的规则
+│   ├── SUITE_FLOW.md                            一个示例项目经过五个程序
 │   └── adr/                                     已接受的决策记录
 ├── AGENTS.md                                    修改仓库的人需遵守的规则
 ├── src/                                         库和命令行
-├── tests/                                       保持需求登记表真实的测试
+├── tests/                                       测试，包括需求和程序间流程
 ├── Cargo.toml Cargo.lock deny.toml              Rust 包与依赖策略
 ├── rust-toolchain.toml                          固定的 Rust 工具链
 ├── tools/                                       仓库检查、其测试以及图片工具
@@ -158,6 +160,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 * [需求](docs/REQUIREMENTS.md)： 功能登记表、每项的状态以及证明它的测试。
 * [状态](docs/STATUS.md)： 已有的、缺少的和仍未决定的。
 * [暂不包含](docs/NOT_YET.md)： 本版本暂不包含的好想法。
+* [程序之间的流程](docs/SUITE_FLOW.md)： 一个示例项目逐步经过套件的五个程序。
 * [修改仓库的规则](AGENTS.md)： 修改本仓库的人需要遵守的规则。
 
 ## 🤝 参与贡献与社区

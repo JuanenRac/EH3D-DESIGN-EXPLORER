@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-177-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-180-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que leen un conjunto de alternativas (parámetros y cifras que nombran cada una la herramienta y la versión que las produjo) y los criterios con su dirección, comprueban el conjunto (nombres repetidos, cifras que faltan, cifras sin fuente, cifras de un criterio que el estudio no declara, nombres vacíos), muestran el lugar de cada alternativa (no dominada, o dominada y por quién, sin nombrar una única mejor), listan lo que difiere entre dos alternativas y generan la rejilla de un barrido paramétrico en un orden fijo. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: el cálculo de las cifras (vienen de otras herramientas), la fusión de ramas y cualquier búsqueda más allá de la rejilla simple. También escribe la comparación como documento en los ocho idiomas de la suite (`report --lang`), reúne en un estudio las cifras que escribieron las herramientas (`collect`), comprueba que un estudio es la rejilla de su barrido (`verify`) y compara dos archivos de historial del diseño tras comprobar sus cadenas de hashes (`history`). El formato del historial se lee según el código de la herramienta de historial y solo se ha probado con archivos escritos por las pruebas.
+**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que leen un conjunto de alternativas (parámetros y cifras que nombran cada una la herramienta y la versión que las produjo) y los criterios con su dirección, comprueban el conjunto (nombres repetidos, cifras que faltan, cifras sin fuente, cifras de un criterio que el estudio no declara, nombres vacíos), muestran el lugar de cada alternativa (no dominada, o dominada y por quién, sin nombrar una única mejor), listan lo que difiere entre dos alternativas y generan la rejilla de un barrido paramétrico en un orden fijo. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: el cálculo de las cifras (vienen de otras herramientas), la fusión de ramas y cualquier búsqueda más allá de la rejilla simple. También escribe la comparación como documento en los ocho idiomas de la suite (`report --lang`), reúne en un estudio las cifras que escribieron las herramientas (`collect`), comprueba que un estudio es la rejilla de su barrido (`verify`) y compara dos archivos de historial del diseño tras comprobar sus cadenas de hashes (`history`). El formato del historial se lee según el código de la herramienta de historial y solo se ha probado con archivos escritos por las pruebas. `figures` toma los errores, avisos y hallazgos sin decidir de una alternativa del informe JSON del verificador de diseño, como un archivo de cifras que lee `collect`.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.1.0` |
 | Madurez | Andamiaje |
-| Pruebas | 177 |
+| Pruebas | 180 |
 | Pila tecnológica | Rust, Python 3.10+ |
 | En hardware real | Aún no se ha ejecutado en hardware |
 
@@ -52,14 +52,14 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 68 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 109 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las herramientas que calculan las cifras, con fallos inyectados y recuperación. |
+| Pruebas | 🟡 | Las 112 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las herramientas que calculan las cifras, con fallos inyectados y recuperación. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: las alternativas con parámetros y cifras con fuente, el conjunto no dominado con quién supera a cada una de las demás, la diferencia entre dos alternativas y la rejilla determinista. Sin escribir: la fusión de ramas y cualquier búsqueda más lista. |
-| Requisitos | 🟠 | De los 37 requisitos, 31 están implementados, 5 en prototipo y 1 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
+| Requisitos | 🟠 | De los 39 requisitos, 33 están implementados, 5 en prototipo y 1 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 
 ## 🎯 Resumen
 
-* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que comprueban un conjunto de alternativas (`check`), muestran dónde está cada una (`front`), listan las diferencias entre dos (`compare`) y generan un barrido paramétrico (`sweep`). También compara dos ramas del historial de un diseño por lo que cada una hizo a cada objeto (`branches`): un objeto que solo tocó una rama, uno que ambas trataron igual, o uno que ambas cambiaron de forma distinta (un conflicto); no se fusiona nada. **Planificado:** un tipo de tarea del servidor.
+* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que comprueban un conjunto de alternativas (`check`), muestran dónde está cada una (`front`), listan las diferencias entre dos (`compare`) y generan un barrido paramétrico (`sweep`). También compara dos ramas del historial de un diseño por lo que cada una hizo a cada objeto (`branches`): un objeto que solo tocó una rama, uno que ambas trataron igual, o uno que ambas cambiaron de forma distinta (un conflicto); no se fusiona nada. `figures` toma los errores, avisos y hallazgos sin decidir de una alternativa del informe JSON del verificador de diseño, como un archivo de cifras que lee `collect`. **Planificado:** un tipo de tarea del servidor.
 
 ## 🧩 Papel en EH3D
 
@@ -81,6 +81,7 @@ Necesitas Python 3.10 o superior para las comprobaciones y una cadena de herrami
 cargo build --release
 cargo test
 cargo run -- check <study.json>
+cargo run -- figures <alternative> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +90,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Pruebas
 
-El código tiene 109 pruebas (`cargo test`) y la base tiene 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
+El código tiene 112 pruebas (`cargo test`) y la base tiene 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
 
 ## 🏗️ Compilación y publicación
 
@@ -112,10 +113,11 @@ EH3D-DESIGN-EXPLORER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relaciones con otros repositorios y modelo de amenazas
 │   ├── DECISIONS.md STATUS.md                   decisiones que se aplican aquí y estado honesto
 │   ├── NOT_YET.md RULES.md                      ideas para más adelante y reglas para escribir código
+│   ├── SUITE_FLOW.md                            un proyecto de ejemplo a través de cinco programas
 │   └── adr/                                     los registros de decisiones aceptadas
 ├── AGENTS.md                                    reglas para quien cambia el repositorio
 ├── src/                                         la biblioteca y la línea de comandos
-├── tests/                                       la prueba que mantiene verdadero el registro de requisitos
+├── tests/                                       pruebas, entre ellas requisitos y flujo
 ├── Cargo.toml Cargo.lock deny.toml              paquete de Rust y política de dependencias
 ├── rust-toolchain.toml                          la toolchain de Rust fijada
 ├── tools/                                       la comprobación del repositorio, sus pruebas y las herramientas de las imágenes
@@ -158,6 +160,7 @@ El README y los textos existen en inglés, español, francés, italiano, alemán
 * [Requisitos](docs/REQUIREMENTS.md): el registro de capacidades, el estado de cada una y la prueba que la muestra.
 * [Estado](docs/STATUS.md): qué existe, qué falta y qué sigue abierto.
 * [Todavía no](docs/NOT_YET.md): buenas ideas que quedan fuera de esta versión.
+* [Flujo entre los programas](docs/SUITE_FLOW.md): un proyecto de ejemplo a través de cinco programas de la suite, paso a paso.
 * [Reglas para cambiar el repositorio](AGENTS.md): las reglas para quien cambie el repositorio.
 
 ## 🤝 Contribuir y comunidad
