@@ -201,14 +201,16 @@ pub fn render(study: &Study, config: &Config, lang: Lang) -> String {
     header.push(say(&PLACE));
     out.push(format!("| {} |", header.join(" | ")));
     out.push(format!("|{}", "---|".repeat(header.len())));
-    for place in study.placements(config) {
-        // two alternatives of the same name are a finding; each row shows the figures of the first
-        let candidate = study.candidates.iter().find(|c| c.name == place.name);
+    // the order of the placements (by name, the same sort), so that two of the same name keep their own figures
+    let mut ordered: Vec<_> = study.candidates.iter().collect();
+    ordered.sort_by(|a, b| a.name.cmp(&b.name));
+    for (candidate, place) in ordered.into_iter().zip(study.placements(config)) {
         let mut row = vec![cell(&place.name)];
         for criterion in study.criteria.keys() {
             row.push(
                 candidate
-                    .and_then(|c| c.metrics.get(criterion))
+                    .metrics
+                    .get(criterion)
                     .map_or_else(|| "-".to_string(), |m| m.value.to_string()),
             );
         }
@@ -268,6 +270,17 @@ mod tests {
 
     fn study() -> Study {
         Study::from_json(STUDY, &Config::default()).unwrap()
+    }
+
+    #[test]
+    fn two_alternatives_of_the_same_name_each_show_their_own_figures() {
+        let text = r#"{"criteria":{"cost_eur":"min"},"candidates":[
+          {"name":"A","metrics":{"cost_eur":{"value":11,"source":"t 1"}}},
+          {"name":"A","metrics":{"cost_eur":{"value":22,"source":"t 1"}}}]}"#;
+        let study = Study::from_json(text, &Config::default()).unwrap();
+        let table = render(&study, &Config::default(), Lang::En);
+        assert!(table.contains("| A | 11 |"), "{table}");
+        assert!(table.contains("| A | 22 |"), "{table}");
     }
 
     #[test]

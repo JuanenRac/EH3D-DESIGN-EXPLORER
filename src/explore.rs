@@ -165,6 +165,13 @@ impl Study {
     /// Everything that makes a comparison less reliable: repeated names, missing metrics, metrics without a source, numbers that are not finite.
     pub fn check(&self) -> Vec<Finding> {
         let mut out = Vec::new();
+        if self.candidates.is_empty() {
+            out.push(Finding {
+                code: Code::NoAlternatives,
+                subject: String::new(),
+                message: "the study has no alternative: nothing was compared".into(),
+            });
+        }
         let mut seen = BTreeSet::new();
         for c in &self.candidates {
             if c.name.trim().is_empty() {
@@ -603,7 +610,9 @@ mod tests {
         assert!(one[0].non_dominated && !one[0].incomplete);
         let none = study(vec![]);
         assert!(none.placements(&Config::default()).is_empty());
-        assert!(none.check().is_empty());
+        let found = none.check();
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].code, Code::NoAlternatives);
     }
 
     #[test]
