@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.2] - Studies and sweeps that say what they compare
+
+**Fixes:** a study without alternatives is a finding, alternatives of the same name keep their figures, and sweeps end on their last value.
+
+**Report:** the tolerance for equal figures is said in the eight languages.
+
 ### Fixed
 
 - A sweep over a range gives the decimals that were asked for and ends on its last value (0 to 0.9 by 0.3 ends on 0.9).
