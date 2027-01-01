@@ -62,6 +62,21 @@ impl SweepSpec {
     }
 }
 
+/// The number of decimals a number is written with.
+fn decimals(v: f64) -> usize {
+    format!("{v}")
+        .split_once('.')
+        .map_or(0, |(_, after)| after.len())
+}
+
+/// `v` with `places` decimals; a number written with more than 12 decimals is no decimal figure of a person and stays as it is.
+fn rounded(v: f64, places: usize) -> f64 {
+    if places > 12 {
+        return v;
+    }
+    format!("{v:.places$}").parse().unwrap_or(v)
+}
+
 impl Values {
     fn expand(&self, name: &str, config: &Config) -> Result<Vec<f64>, DexpError> {
         let bad = |what: &str| DexpError::BadInput(format!("parameter `{name}`: {what}"));
@@ -85,8 +100,10 @@ impl Values {
                     });
                 }
                 // `start + i * step` can land a hair above `stop` (0.1 * 3 is 0.30000000000000004): the range goes up to `stop`, not past it
+                // and the values have no more decimals than the start and the step, so 0 to 0.9 by 0.3 gives 0.9 and not 0.8999999999999999
+                let places = decimals(*start).max(decimals(*step));
                 (0..count as usize)
-                    .map(|i| (start + i as f64 * step).min(*stop))
+                    .map(|i| rounded(start + i as f64 * step, places).min(*stop))
                     .collect()
             }
         };
@@ -314,6 +331,14 @@ mod tests {
         let g = expand(&s, &cfg).unwrap();
         assert_eq!(g.len(), 4);
         assert_eq!(g[3].parameters["a_mm"], 0.3);
+        // the values are the decimals that were asked for, not the sums of binary fractions
+        let s = spec(r#"{"prefix":"x","parameters":{"a_mm":{"start":0,"stop":0.9,"step":0.3}}}"#);
+        let values: Vec<f64> = expand(&s, &Config::default())
+            .unwrap()
+            .iter()
+            .map(|g| g.parameters["a_mm"])
+            .collect();
+        assert_eq!(values, [0.0, 0.3, 0.6, 0.9]);
         let mut state = 11u64;
         let mut next = || {
             state = state
