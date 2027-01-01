@@ -56,6 +56,16 @@ const HIGHER: Text = [
     "{0}：越大越好",
     "{0}: quanto maior, melhor",
 ];
+const EQUAL_WITHIN: Text = [
+    "Figures that differ by no more than {0} of the larger one count as equal.",
+    "Las cifras que difieren en no más de {0} de la mayor cuentan como iguales.",
+    "Zahlen, die sich um höchstens {0} der größeren unterscheiden, gelten als gleich.",
+    "Les chiffres qui diffèrent d'au plus {0} du plus grand comptent comme égaux.",
+    "Le cifre che differiscono di non più di {0} della maggiore contano come uguali.",
+    "差が大きい方の値の {0} 以内の数値は同じとみなします。",
+    "相差不超过较大值的 {0} 的数值视为相等。",
+    "Os valores que diferem em não mais de {0} do maior contam como iguais.",
+];
 const ALTERNATIVES: Text = [
     "Alternatives",
     "Alternativas",
@@ -163,6 +173,7 @@ const ALL_TEXTS: &[Text] = &[
     CRITERIA,
     LOWER,
     HIGHER,
+    EQUAL_WITHIN,
     ALTERNATIVES,
     NAME,
     PLACE,
@@ -194,6 +205,12 @@ pub fn render(study: &Study, config: &Config, lang: Lang) -> String {
         out.push(format!("- {}", fill(lang.pick(text), &[&one_line(name)])));
     }
     out.push(String::new());
+    // the tolerance changes which alternatives are on the front, so the report says it
+    if config.equal_within > 0.0 {
+        let within = config.equal_within.to_string();
+        out.push(fill(lang.pick(&EQUAL_WITHIN), &[&within]));
+        out.push(String::new());
+    }
     out.push(format!("## {}", say(&ALTERNATIVES)));
     out.push(String::new());
     let mut header = vec![say(&NAME)];
@@ -281,6 +298,18 @@ mod tests {
         let table = render(&study, &Config::default(), Lang::En);
         assert!(table.contains("| A | 11 |"), "{table}");
         assert!(table.contains("| A | 22 |"), "{table}");
+    }
+
+    #[test]
+    fn the_report_says_the_tolerance_of_equal_figures() {
+        let exact = render(&study(), &Config::default(), Lang::En);
+        assert!(!exact.contains("count as equal"), "{exact}");
+        let config = Config {
+            equal_within: 0.125,
+            ..Config::default()
+        };
+        let text = render(&study(), &config, Lang::En);
+        assert!(text.contains("no more than 0.125 of the larger"), "{text}");
     }
 
     #[test]

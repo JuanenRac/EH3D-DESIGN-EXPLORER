@@ -30,7 +30,7 @@ The environment to compare and analyse the alternatives of a design by cost, siz
 * **It reads:** a study (JSON), a sweep specification (JSON), the JSON report of the design verifier and a settings file (the size limits, the equality tolerance and the size of the grid).
 * **It writes:** the front, the comparison and the grid it is asked to print, to the standard output; it never writes to the files it reads.
 * **It is read by:** EH3D-VALIDATION-LAB reads its study as a file; the clients will show its front once the design tools give figures.
-* **It depends on:** nothing of the suite at build time; the design model comes from EH3D-PHOENIX-PCB and the checks from EH3D-DESIGN-VERIFIER.
+* **It depends on:** EH3D-COMMON at build time (the command kit, the bounded reading of files and the languages); the design model comes from EH3D-PHOENIX-PCB and the checks from EH3D-DESIGN-VERIFIER.
 
 ## What it never decides
 

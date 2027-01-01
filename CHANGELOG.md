@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- A sweep over a range gives the decimals that were asked for and ends on its last value (0 to 0.9 by 0.3 ends on 0.9).
+- The report says the tolerance with which figures count as equal, in the eight languages.
+- `branches` and `history` warn when the two branches share no operation.
+- The documents name the dependency on EH3D-COMMON and no longer say that there is no code; four wrong phrases of the translated README files are corrected.
+
 - **A study without alternatives is a finding (fix):** `check` says `PHOENIX-DEXP-010` and ends with 1.
 - **Two alternatives of the same name each show their own figures in the report (fix).**
 - **A change of documents only runs the tests (fix),** because they read those documents.

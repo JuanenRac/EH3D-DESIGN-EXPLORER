@@ -4,6 +4,7 @@ One row per relation with another repository. The kind is conceptual, compile-ti
 
 | From | To | Kind | Contract | Contract state | Minimum version | Tested version | Compatibility test | Change owner | What it blocks | Migration |
 |---|---|---|---|---|---|---|---|---|---|---|
+| EH3D-DESIGN-EXPLORER | EH3D-COMMON | compile | command kit, bounded reading and languages | published | 0.0.1 | not set | the tests of this repository | the owner of the contract | the build | to be defined |
 | EH3D-DESIGN-EXPLORER | EH3D-PHOENIX-PCB | compile | design model | drafted | not set | not set | to be written with the first code | the owner of the contract | all of it | to be defined |
 | EH3D-DESIGN-EXPLORER | EH3D-DESIGN-HISTORY | conceptual | branches to compare; the history file format is read | not written | not set | not set | to be written with the first code | the owner of the contract | branch comparison | to be defined |
 | EH3D-DESIGN-EXPLORER | EH3D-DESIGN-VERIFIER | conceptual | manufacturability and checks | not written | not set | not set | to be written with the first code | the owner of the contract | the criteria | to be defined |

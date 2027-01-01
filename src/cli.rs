@@ -251,6 +251,13 @@ fn print_comparison(
     err: &mut dyn Write,
 ) -> i32 {
     let _ = writeln!(out, "{}", pretty(comparison));
+    // two histories of one design start with the same operation: without one they are most likely the wrong files
+    if comparison.common == 0 && comparison.only_first > 0 && comparison.only_second > 0 {
+        let _ = writeln!(
+            err,
+            "# warning: the two branches share no operation: check that they come from the same design"
+        );
+    }
     if comparison.conflicts > 0 {
         let _ = writeln!(
             err,
@@ -270,6 +277,25 @@ fn pretty<T: serde::Serialize>(value: &T) -> String {
 mod tests {
     use super::*;
     use std::fs;
+
+    #[test]
+    fn two_branches_without_a_common_operation_are_told() {
+        let comparison = |common| BranchComparison {
+            first: "a".into(),
+            second: "b".into(),
+            common,
+            only_first: 1,
+            only_second: 1,
+            objects: Vec::new(),
+            conflicts: 0,
+        };
+        for (common, told) in [(0, true), (1, false)] {
+            let (mut out, mut err) = (Vec::new(), Vec::new());
+            assert_eq!(print_comparison(&comparison(common), &mut out, &mut err), 0);
+            let err = String::from_utf8(err).unwrap();
+            assert_eq!(err.contains("share no operation"), told, "{err}");
+        }
+    }
 
     fn run_args(args: &[&str]) -> (i32, String, String) {
         let args: Vec<String> = args.iter().map(|s| s.to_string()).collect();
