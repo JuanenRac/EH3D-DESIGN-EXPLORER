@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A study without alternatives is a finding (fix):** `check` says `PHOENIX-DEXP-010` and ends with 1.
+- **Two alternatives of the same name each show their own figures in the report (fix).**
+- **A change of documents only runs the tests (fix),** because they read those documents.
+
 - A zizmor check of the GitHub workflows runs on every pull request and push that changes them; it is advice, only findings of high severity or above fail the run.
 
 ## [0.1.1] - The flow between the five traceability programs

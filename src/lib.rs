@@ -50,6 +50,8 @@ pub enum Code {
     MissingFromStudy,
     /// An alternative whose parameters are not the ones the sweep gives it.
     ParameterDiffers,
+    /// The study has no alternative, so nothing was compared.
+    NoAlternatives,
 }
 
 impl Code {
@@ -65,6 +67,7 @@ impl Code {
             Code::NotInSweep => "PHOENIX-DEXP-007",
             Code::MissingFromStudy => "PHOENIX-DEXP-008",
             Code::ParameterDiffers => "PHOENIX-DEXP-009",
+            Code::NoAlternatives => "PHOENIX-DEXP-010",
         }
     }
 }
